@@ -433,7 +433,7 @@ const CONFIG = {
   TEAM_CODE: "WST2026",          // 团队通行码（不分大小写）
   SHARE_URL: "",                 // 留空 = 自动用目前的网址（用于日历提醒）
   GOOGLE_CLIENT_ID: "1071348464051-rn353u94f280mp5cm2c8ao7f1j7d63b0.apps.googleusercontent.com",          // Google Cloud OAuth Client ID；留空 = 不显示自动同步
-  VERSION: "v2.0 同步版 (2026-11-11)",
+  VERSION: "v2.1 同步版 (2026-12-10)",
   KIT_URL: "https://claude.ai/artifact/5d9YfJwChAGxyYo45fRXf5",   // HP Quick Start Kit（密码问 HM；内含价格，不转发给客户）
   CATALOGUE: "Coway Complete Product Catalogue 9th Edition (2026 09/10)",
   RULES_REF: "Sales Strategy memo 04/06/2026",
@@ -1764,6 +1764,43 @@ Object.assign(I18N.ms, {
   sil_replied: "Balasan direkod; susulan hari ini dibatalkan 👍",
   r_sil: "🔕 3+ tiada balasan berturut: {a} | disejukkan: {b}", bd_s_sil: "🔕 Pelanggan pasukan dihentikan: {a}, disejukkan: {b} (3+ tiada balasan berturut)"
 });
+/* ---------- v2.1: which WhatsApp sends ---------- */
+Object.assign(I18N.zh, {
+  wa_title: "📲 用哪一个 WhatsApp 发送",
+  wa_hint: "手机同时装了 WhatsApp 和 WhatsApp Business 时，选你用来联系客户的那一个。只影响这部手机。",
+  wa_auto: "手机自己决定（原本的做法）", wa_wa: "WhatsApp", wa_wab: "WhatsApp Business",
+  wa_and_note: "选了的 app 如果没安装，会自动改用一般的 WhatsApp 链接。",
+  wa_ios_note: "iPhone 不允许网页直接打开 WhatsApp Business。选了它之后，按发送时会先复制讯息，你再打开 WhatsApp Business 贴上。",
+  wab_t_msg: "📋 讯息已复制", wab_t_num: "📋 号码已复制",
+  wab_1: "打开 WhatsApp Business", wab_2: "找到 {name}（+{phone}）", wab_2n: "找到这个号码：+{phone}",
+  wab_3: "贴上讯息，按发送", wab_3n: "开始聊天",
+  wab_back: "发完回来这里，会自动记录为已发送。",
+  wab_ok: "知道了", wab_wa: "改用 WhatsApp 发送"
+});
+Object.assign(I18N.en, {
+  wa_title: "📲 Which WhatsApp to send with",
+  wa_hint: "If this phone has both WhatsApp and WhatsApp Business, choose the one you use for customers. Affects this phone only.",
+  wa_auto: "Let the phone decide (as before)", wa_wa: "WhatsApp", wa_wab: "WhatsApp Business",
+  wa_and_note: "If the chosen app isn't installed, the normal WhatsApp link is used instead.",
+  wa_ios_note: "iPhone doesn't let web pages open WhatsApp Business directly. With it chosen, tapping send copies the message first; then open WhatsApp Business and paste.",
+  wab_t_msg: "📋 Message copied", wab_t_num: "📋 Number copied",
+  wab_1: "Open WhatsApp Business", wab_2: "Find {name} (+{phone})", wab_2n: "Find this number: +{phone}",
+  wab_3: "Paste the message and send", wab_3n: "Start the chat",
+  wab_back: "Come back here after sending and it will be recorded as sent.",
+  wab_ok: "Got it", wab_wa: "Send with WhatsApp instead"
+});
+Object.assign(I18N.ms, {
+  wa_title: "📲 Hantar guna WhatsApp yang mana",
+  wa_hint: "Jika telefon ini ada WhatsApp dan WhatsApp Business, pilih yang anda guna untuk pelanggan. Hanya untuk telefon ini.",
+  wa_auto: "Biar telefon tentukan (seperti dahulu)", wa_wa: "WhatsApp", wa_wab: "WhatsApp Business",
+  wa_and_note: "Jika aplikasi yang dipilih tiada, pautan WhatsApp biasa akan digunakan.",
+  wa_ios_note: "iPhone tidak membenarkan laman web membuka WhatsApp Business terus. Jika dipilih, tekan hantar akan menyalin mesej dahulu; kemudian buka WhatsApp Business dan tampal.",
+  wab_t_msg: "📋 Mesej disalin", wab_t_num: "📋 Nombor disalin",
+  wab_1: "Buka WhatsApp Business", wab_2: "Cari {name} (+{phone})", wab_2n: "Cari nombor ini: +{phone}",
+  wab_3: "Tampal mesej dan hantar", wab_3n: "Mula berbual",
+  wab_back: "Kembali ke sini selepas hantar, ia akan direkod sebagai dihantar.",
+  wab_ok: "Faham", wab_wa: "Hantar guna WhatsApp"
+});
 /* ---------- v2.0: Google Drive sync ---------- */
 Object.assign(I18N.zh, {
   sy_title: "☁️ 自动同步（Google Drive）",
@@ -1931,6 +1968,48 @@ function showPhone(n) {
   return "+" + n;
 }
 const waLink = (phone, msg) => "https://wa.me/" + phone + (msg ? "?text=" + encodeURIComponent(msg) : "");
+/* which WhatsApp app: only phones get a choice; this setting stays on this device and is never synced */
+const UA_ = navigator.userAgent || "";
+const IS_ANDROID = /Android/i.test(UA_);
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA_) || (/Macintosh/.test(UA_) && (navigator.maxTouchPoints || 0) > 1);
+const WA_PKG = { wa: "com.whatsapp", wab: "com.whatsapp.w4b" };
+function waUse() { return (IS_ANDROID || IS_IOS) && (DB.wa === "wa" || DB.wa === "wab") ? DB.wa : "auto"; }
+function waHref(phone, msg) {
+  const plain = waLink(phone, msg), use = waUse();
+  if (!IS_ANDROID || use === "auto") return plain;
+  return "intent://send/?phone=" + phone + (msg ? "&text=" + encodeURIComponent(msg) : "") +
+    "#Intent;scheme=whatsapp;package=" + WA_PKG[use] + ";S.browser_fallback_url=" + encodeURIComponent(plain) + ";end";
+}
+const iosBiz = () => IS_IOS && waUse() === "wab";
+/* attributes for a WhatsApp <a>; links without their own handler get one on iPhone + Business */
+function waAttr(phone, msg, own) {
+  const h = waHref(phone, msg);
+  let a = 'href="' + esc(h) + '"' + (h.indexOf("intent:") === 0 ? "" : ' target="_blank" rel="noopener"');
+  if (!own && iosBiz()) a += ' data-a="waios" data-p="' + esc(phone) + '" data-m="' + esc(msg || "") + '"';
+  return a;
+}
+/* iPhone + WhatsApp Business: copy, then show the three steps */
+function waIosBox(phone, msg, name) {
+  copyText(msg || "+" + phone);
+  const bg = document.createElement("div");
+  bg.className = "dlg-bg wabox";
+  const steps = [t("wab_1"), name ? t("wab_2", { name: name, phone: phone }) : t("wab_2n", { phone: phone }), msg ? t("wab_3") : t("wab_3n")];
+  bg.innerHTML = '<div class="dlg" role="alertdialog" aria-modal="true"><p><b>' + esc(t(msg ? "wab_t_msg" : "wab_t_num")) + "</b></p>" +
+    '<ol class="steps" style="margin:8px 0">' + steps.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>" +
+    (msg ? '<p class="small muted">' + esc(t("wab_back")) + "</p>" : "") +
+    '<div class="btnrow"><a class="btn" href="' + esc(waLink(phone, msg)) + '" target="_blank" rel="noopener" data-x="wa">' + esc(t("wab_wa")) +
+    '</a><button type="button" class="btn primary" data-x="ok">' + esc(t("wab_ok")) + "</button></div></div>";
+  bg.addEventListener("click", e => { if (e.target === bg || e.target.closest('[data-x="ok"]')) bg.remove(); });
+  document.body.appendChild(bg);
+  bg.querySelector('[data-x="ok"]').focus();
+}
+/* called from the send buttons that record the task as sent */
+function prepWa(el, e, c, msg) {
+  if (iosBiz()) { e.preventDefault(); waIosBox(c.phone, msg, c.name); return; }
+  const h = waHref(c.phone, msg);
+  el.href = h;
+  if (h.indexOf("intent:") === 0) el.removeAttribute("target"); else el.target = "_blank";
+}
 const optH = (v, label, cur) => '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? " selected" : "") + ">" + esc(label) + "</option>";
 
 /* ---------- catalogue & products ---------- */
@@ -2052,7 +2131,7 @@ function migrateCustomer(c) {
 function blank() {
   return { v: 3, gate: false, ui: "zh", remind: "09:30", cap: 15,
     profile: { name: "", code: "", hm: "", hmPhone: "" },
-    customers: [], done: {}, snooze: {}, log: [], lastBackup: null, chg: 0, nagDay: "", del: {}, rm: {}, metaAt: "", sync: { on: false, email: "", last: "", pend: 0 } };
+    customers: [], done: {}, snooze: {}, log: [], lastBackup: null, chg: 0, nagDay: "", wa: "auto", del: {}, rm: {}, metaAt: "", sync: { on: false, email: "", last: "", pend: 0 } };
 }
 let storageOK = true;
 function load() {
@@ -2070,6 +2149,7 @@ function load() {
     if (!out.rm || typeof out.rm !== "object") out.rm = {};
     out.sync = Object.assign({ on: false, email: "", last: "", pend: 0 }, out.sync && typeof out.sync === "object" ? out.sync : {});
     if (CAPS.indexOf(+out.cap) < 0) out.cap = 15;
+    if (["auto", "wa", "wab"].indexOf(out.wa) < 0) out.wa = "auto";
     out.cap = +out.cap;
     out.v = 3;
     return out;
@@ -3390,7 +3470,7 @@ function sendArea0(c, msg, act, ctx) {
   if (c.demo) return '<button type="button" class="btn wa block" data-a="' + act + '">' + ICON.send + esc(t("q_send")) + "</button>";
   if (!validPhone(c.phone)) return '<p class="err">' + esc(t("q_badphone")) + "</p>";
   if (checkMsg(msg).length && !S.ack[ctx]) return '<button type="button" class="btn warnbtn block" data-a="ckgo" data-v="' + ctx + '">' + esc(t("ck_btn")) + "</button>";
-  return '<a class="btn wa block" id="walink" href="' + esc(waLink(c.phone, msg)) + '" target="_blank" rel="noopener" data-a="' + act + '">' + ICON.send + esc(t("q_send")) +
+  return '<a class="btn wa block" id="walink" ' + waAttr(c.phone, msg, true) + ' data-a="' + act + '">' + ICON.send + esc(t("q_send")) +
     '</a><p class="small muted" style="margin:6px 0 0">' + esc(t("q_nolink")) + "</p>";
 }
 function outChips(c) {
@@ -3442,7 +3522,7 @@ function onTaskSend(el, e) {
     closeSheet(); toast(t("q_demo"), u);
     return;
   }
-  el.href = waLink(tk.c.phone, msg);
+  prepWa(el, e, tk.c, msg);
   PENDING = { hidden: false, fn: () => { const u = markUndoable(tk, "sent"); save(); closeSheet(); toast(t("sent_ok"), u); } };
 }
 function snoozeTo(d) {
@@ -3516,7 +3596,7 @@ function onQueueSend(el, e) {
     advance({ name: c.name, undo: u, k: "s" });
     return;
   }
-  el.href = waLink(c.phone, msg);
+  prepWa(el, e, c, msg);
   PENDING = { hidden: false, fn: () => { const u = recordSent(it); Q.s++; advance({ name: c.name, undo: u, k: "s" }); } };
   const p = document.getElementById("qpend");
   if (p) p.hidden = false;
@@ -3791,7 +3871,7 @@ function openCustomer(id) {
   let b = '<div class="who"><h2>' + esc(c.name) + "</h2>" + langBadge(c) + '<span class="badge">' + esc(t("stage_" + c.stage)) + "</span>" + flags(c) + "</div>";
   const canCall = validPhone(c.phone) && !c.demo;
   b += '<div class="qa">' + (canCall
-    ? '<a class="btn" href="' + esc(waLink(c.phone)) + '" target="_blank" rel="noopener">' + ICON.chat + esc(t("d_wa")) + '</a><a class="btn" href="tel:+' + esc(c.phone) + '" data-a="call" data-id="' + esc(c.id) + '">' + ICON.phone + esc(t("d_call")) + "</a>"
+    ? '<a class="btn" ' + waAttr(c.phone, "", false).replace('data-a="waios"', 'data-a="waios" data-n="' + esc(c.name) + '"') + ">" + ICON.chat + esc(t("d_wa")) + '</a><a class="btn" href="tel:+' + esc(c.phone) + '" data-a="call" data-id="' + esc(c.id) + '">' + ICON.phone + esc(t("d_call")) + "</a>"
     : '<span class="btn" aria-disabled="true">' + ICON.chat + esc(t("d_wa")) + '</span><span class="btn" aria-disabled="true">' + ICON.phone + esc(t("d_call")) + "</span>") +
     '<button type="button" class="btn" data-a="edit" data-id="' + esc(c.id) + '">' + ICON.edit + esc(t("edit")) + "</button></div>";
   if (c.stage === "lead") b += '<button type="button" class="btn primary block" style="margin-bottom:14px" data-a="convert" data-id="' + esc(c.id) + '">🎉 ' + esc(t("d_convert")) + "</button>";
@@ -4397,6 +4477,9 @@ function openSettings() {
     field(t("s_time"), '<input type="time" id="s_time" data-i="stime" value="' + esc(DB.remind) + '">') +
     '<a class="btn block" id="gcal" href="' + esc(gcalDaily(DB.remind)) + '" target="_blank" rel="noopener">' + ICON.cal + esc(t("s_addcal")) + "</a>" +
     '<p class="small muted">' + esc(t("cal_note")) + "</p>");
+  if (IS_ANDROID || IS_IOS) b += fsBox(t("wa_title"), '<p class="small muted" style="margin-top:0">' + esc(t("wa_hint")) + "</p>" +
+    field(t("wa_title"), '<select id="s_wa" data-ch="wa">' + ["auto", "wa", "wab"].map(k => optH(k, t("wa_" + k), DB.wa)).join("") + "</select>") +
+    '<p class="small muted">' + esc(IS_IOS ? t("wa_ios_note") : t("wa_and_note")) + "</p>");
   b += fsBox("📲 " + t("hs_title"), homeCard(true));
   const chars = storeChars(), PERS = navigator.storage && typeof navigator.storage.persist === "function";
   b += syncBox();
@@ -4590,7 +4673,7 @@ function boardGo() {
 function openReport() {
   const txt = reportText(today()), hp = DB.profile.hmPhone;
   let b = '<div class="script">' + esc(txt) + "</div>";
-  b += validPhone(hp) ? '<a class="btn wa block" href="' + esc(waLink(hp, txt)) + '" target="_blank" rel="noopener">' + ICON.send + esc(t("r_send")) + "</a>" : '<p class="small muted">' + esc(t("r_nohm")) + "</p>";
+  b += validPhone(hp) ? '<a class="btn wa block" ' + waAttr(hp, txt, false) + ">" + ICON.send + esc(t("r_send")) + "</a>" : '<p class="small muted">' + esc(t("r_nohm")) + "</p>";
   b += '<button type="button" class="btn block" style="margin-top:10px" data-a="rcopy">' + ICON.copy + esc(t("r_copy")) + "</button>";
   openSheet(t("r_title"), b, "report");
 }
@@ -4942,6 +5025,7 @@ const ACT = {
   copyOrd: (el, e, v) => copyAndToast(v),
   fuNew: (el, e, v, id) => openFu(id),
   syncConnect: () => syncConnect(),
+  waios: (el, e) => { e.preventDefault(); waIosBox(el.dataset.p, el.dataset.m, el.dataset.n || ""); },
   syncGo: () => { syncNow(true); },
   syncOffAsk: () => confirmBox(t("sy_off_q"), t("sy_off"), syncOff, true),
   moveIn: () => openMoveIn(),
@@ -5067,6 +5151,7 @@ const CHG = {
     el.value = "";
   },
   vcpick: el => { const i = +el.dataset.n; if (VCF[i]) VCF[i].pick = el.checked; vcfCount(); },
+  wa: el => { if (["auto", "wa", "wab"].indexOf(el.value) >= 0) { DB.wa = el.value; save(true); toast(t("saved")); } },
   cap: el => { const n = +el.value; if (CAPS.indexOf(n) >= 0) { DB.cap = n; save(true); render(); toast(t("saved")); } },
   qastage: () => qaPreview(),
   ntf: el => ntfToggle(el)
@@ -5087,7 +5172,7 @@ document.addEventListener("keydown", e => {
 function onHide() { if (PENDING) PENDING.hidden = true; if (DB.sync.on && DB.sync.pend && !SYNCING) syncNow(false); }
 function onShow() {
   if (DB.sync.on && !SYNCING && (!DB.sync.last || Date.now() - new Date(DB.sync.last).getTime() > 60000)) syncNow(false);
-  if (PENDING && PENDING.hidden) { const p = PENDING; PENDING = null; p.fn(); return; }
+  if (PENDING && PENDING.hidden) { const p = PENDING; PENDING = null; document.querySelectorAll(".wabox").forEach(x => x.remove()); p.fn(); return; }
   if (!SHEET && DB.gate && DB.profile.name && lastDay && lastDay !== today()) render();
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") onHide(); else onShow(); });
