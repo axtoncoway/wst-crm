@@ -406,6 +406,11 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;box-sizing:border-b
 .silw.amber{background:var(--ambert);color:var(--ink)}.silw.red{background:var(--redt);color:var(--red)}.silw.info{background:var(--tint);color:var(--ink)}
 .hero .silm{margin:6px 0 0;font-size:12.5px;color:var(--onnavy2)}
 .sp{margin:6px 0;font-size:13.5px}
+.rgbox{margin:0 0 14px;padding:12px;border-radius:12px;background:var(--tint)}.rgbox h4{margin:0 0 6px}
+.rgbox textarea{width:100%;min-height:110px;font-size:16px}
+#rgmsg.ok{color:var(--green,#1b7f3b)}.filled{outline:2px solid #2e9e5b;outline-offset:1px}
+details.fsreg{margin:6px 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}details.fsreg summary{font-weight:600;cursor:pointer;padding:4px 0}
+.linkbtn{background:none;border:0;color:var(--blue,#1466c3);text-decoration:underline;padding:0 4px;font:inherit;cursor:pointer}
 .syncbox{margin:12px 12px 0;padding:10px 12px;border-radius:10px;background:var(--tint);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
 .syncbox.need{background:var(--ambert)}.syncbox.err{background:var(--redt);color:var(--red)}
 .syncbox .btn{min-height:34px;padding:4px 12px;font-size:13px;flex:none}
@@ -433,7 +438,7 @@ const CONFIG = {
   TEAM_CODE: "WST2026",          // 团队通行码（不分大小写）
   SHARE_URL: "",                 // 留空 = 自动用目前的网址（用于日历提醒）
   GOOGLE_CLIENT_ID: "1071348464051-rn353u94f280mp5cm2c8ao7f1j7d63b0.apps.googleusercontent.com",          // Google Cloud OAuth Client ID；留空 = 不显示自动同步
-  VERSION: "v2.1 同步版 (2026-12-10)",
+  VERSION: "v2.3 同步版 (2026-12-17)",
   KIT_URL: "https://claude.ai/artifact/5d9YfJwChAGxyYo45fRXf5",   // HP Quick Start Kit（密码问 HM；内含价格，不转发给客户）
   CATALOGUE: "Coway Complete Product Catalogue 9th Edition (2026 09/10)",
   RULES_REF: "Sales Strategy memo 04/06/2026",
@@ -816,7 +821,7 @@ zh: {
   fl_install: "安装日期", fl_svc: "服务周期", svc_unset: "未设定", svc_m: "每 {n} 个月", svc_ss: "自助 / 无上门服务",
   fl_ov: "Order View 使用月份（可选）", fl_ov_hint: "填系统 Order View 显示的 Product Usage Month，换新时段就会准确。",
   fl_bday: "生日（可选）", month_ph: "月", day_ph: "日",
-  fl_area: "地区", fl_area_ph: "例：Cheras", fl_notes: "备注", fl_notes_ph: "需求、家庭成员、顾虑。不要写 NRIC、住址或银行资料。",
+  fl_area: "地区", fl_area_ph: "例：Cheras", fl_notes: "备注", fl_notes_ph: "需求、家庭成员、顾虑。IC、地址请填在「登记资料」，不要写银行资料。",
   fl_consent: "客户同意接收优惠资讯", fl_consent_hint: "先问：「以后有官方优惠，可以 WhatsApp 通知你吗？」客户说好才勾。",
   fl_optout: "客户要求停止联系", fl_optout_hint: "客户说不要，就标记并停止。所有讯息都会停（收款关怀除外）。",
   fl_arrears: "欠款中", fl_arrears_hint: "在系统看到未缴才标记；缴清后记得关掉。",
@@ -962,7 +967,7 @@ en: {
   fl_install: "Installation date", fl_svc: "Service cycle", svc_unset: "Not set", svc_m: "Every {n} months", svc_ss: "Self-service / no visits",
   fl_ov: "Order View usage month (optional)", fl_ov_hint: "Enter the Product Usage Month shown in Order View to make the trade-in period exact.",
   fl_bday: "Birthday (optional)", month_ph: "Month", day_ph: "Day",
-  fl_area: "Area", fl_area_ph: "e.g. Cheras", fl_notes: "Notes", fl_notes_ph: "Needs, household, concerns. No NRIC, home address or bank details.",
+  fl_area: "Area", fl_area_ph: "e.g. Cheras", fl_notes: "Notes", fl_notes_ph: "Needs, household, concerns. Put IC and address under Registration details; no bank details.",
   fl_consent: "Agreed to receive promotions", fl_consent_hint: "Ask first: \u201cCan I WhatsApp you when there are official promotions?\u201d Tick only if they say yes.",
   fl_optout: "Asked not to be contacted", fl_optout_hint: "If they say no, mark it and stop. All messages stop except payment follow-up.",
   fl_arrears: "In arrears", fl_arrears_hint: "Only mark after checking the system; switch off once paid.",
@@ -1108,7 +1113,7 @@ ms: {
   fl_install: "Tarikh pemasangan", fl_svc: "Kitaran servis", svc_unset: "Belum ditetapkan", svc_m: "Setiap {n} bulan", svc_ss: "Servis sendiri / tiada lawatan",
   fl_ov: "Bulan penggunaan Order View (pilihan)", fl_ov_hint: "Masukkan Product Usage Month dalam Order View supaya tempoh tukar baharu tepat.",
   fl_bday: "Hari jadi (pilihan)", month_ph: "Bulan", day_ph: "Hari",
-  fl_area: "Kawasan", fl_area_ph: "cth. Cheras", fl_notes: "Catatan", fl_notes_ph: "Keperluan, isi rumah, kebimbangan. Jangan tulis NRIC, alamat atau maklumat bank.",
+  fl_area: "Kawasan", fl_area_ph: "cth. Cheras", fl_notes: "Catatan", fl_notes_ph: "Keperluan, isi rumah, kebimbangan. IC dan alamat di Maklumat pendaftaran; jangan tulis maklumat bank.",
   fl_consent: "Setuju terima info promosi", fl_consent_hint: "Tanya dulu: \u201cBoleh saya WhatsApp bila ada promosi rasmi?\u201d Tanda hanya jika setuju.",
   fl_optout: "Minta tidak dihubungi", fl_optout_hint: "Jika pelanggan kata tidak, tandakan dan berhenti. Semua mesej dihentikan kecuali susulan bayaran.",
   fl_arrears: "Tertunggak", fl_arrears_hint: "Tandakan hanya selepas semak sistem; matikan selepas dibayar.",
@@ -1440,7 +1445,7 @@ Object.assign(I18N.zh, {
   svc_note: "什么问题？（可不填）", svc_note_ph: "例：滤芯还没换、师傅没来", svc_bad_hint: "系统会从明天起每周提醒你跟进，直到你按「✅ 已解决」。",
   svc_bad_done: "已记录服务问题，明天会提醒你跟进 🛠️", svc_fixed_done: "服务问题已解决 ✅", svc_open: "服务问题（{d} 起）",
   h_svcok: "服务回访：顺利", h_svcissue: "服务问题", h_svcfixed: "服务问题已解决 ✅",
-  fl_src: "客户来源", src_none: "未填", src_referral: "转介绍", src_roadshow: "路演", src_online: "网络", src_walkin: "自己找上门", src_existing: "老客户再买", src_other: "其他",
+  fl_src: "客户来源", src_none: "未填", src_referral: "转介绍", src_roadshow: "路演", src_exhibition: "展览会", src_store: "品牌店", src_online: "网络", src_walkin: "自己找上门", src_existing: "老客户再买", src_other: "其他",
   fl_ref: "介绍人", fl_ref_ph: "打名字，可从名单选", d_src: "来源", d_refs: "介绍了", refs_n: "{n} 位朋友",
   k_ref_thanks: "感谢介绍人", tip_ref_thanks: "只道谢，不透露朋友买了什么，保护双方隐私。", h_refwin: "介绍的朋友成交了：{x}",
   r_arrears2: "💰 欠款跟进中：{n}（≥30天 {a}｜≥60天 {b}｜≥90天 {c}）", r_svc: "🛠️ 服务问题：新 {a}｜未解决 {b}", r_ref: "🤝 转介绍：新 lead {a}｜成交 {b}",
@@ -1478,7 +1483,7 @@ Object.assign(I18N.en, {
   svc_note: "What's the problem? (optional)", svc_note_ph: "e.g. filter not changed yet, technician didn't come", svc_bad_hint: "From tomorrow you'll be reminded weekly until you tap “✅ Solved”.",
   svc_bad_done: "Service issue recorded; you'll be reminded tomorrow 🛠️", svc_fixed_done: "Service issue solved ✅", svc_open: "Service issue (since {d})",
   h_svcok: "Service check-in: all good", h_svcissue: "Service issue", h_svcfixed: "Service issue solved ✅",
-  fl_src: "Lead source", src_none: "Not set", src_referral: "Referral", src_roadshow: "Roadshow", src_online: "Online", src_walkin: "Walk-in", src_existing: "Existing customer", src_other: "Other",
+  fl_src: "Lead source", src_none: "Not set", src_referral: "Referral", src_roadshow: "Roadshow", src_exhibition: "Exhibition", src_store: "Brand store", src_online: "Online", src_walkin: "Walk-in", src_existing: "Existing customer", src_other: "Other",
   fl_ref: "Referred by", fl_ref_ph: "Type a name or pick from your list", d_src: "Source", d_refs: "Referred", refs_n: "{n} friends",
   k_ref_thanks: "Thank the referrer", tip_ref_thanks: "Just say thank you; don't reveal what their friend bought, to protect both customers' privacy.", h_refwin: "Their referral became a customer: {x}",
   r_arrears2: "💰 Arrears: {n} (≥30d {a} | ≥60d {b} | ≥90d {c})", r_svc: "🛠️ Service issues: new {a} | open {b}", r_ref: "🤝 Referrals: new leads {a} | closed {b}",
@@ -1516,7 +1521,7 @@ Object.assign(I18N.ms, {
   svc_note: "Apa masalahnya? (pilihan)", svc_note_ph: "cth. penapis belum ditukar, juruteknik tidak datang", svc_bad_hint: "Mulai esok anda akan diingatkan setiap minggu sehingga anda tekan “✅ Selesai”.",
   svc_bad_done: "Isu servis direkod; anda akan diingatkan esok 🛠️", svc_fixed_done: "Isu servis selesai ✅", svc_open: "Isu servis (sejak {d})",
   h_svcok: "Semakan servis: lancar", h_svcissue: "Isu servis", h_svcfixed: "Isu servis selesai ✅",
-  fl_src: "Sumber lead", src_none: "Belum diisi", src_referral: "Rujukan", src_roadshow: "Roadshow", src_online: "Dalam talian", src_walkin: "Datang sendiri", src_existing: "Pelanggan sedia ada", src_other: "Lain-lain",
+  fl_src: "Sumber lead", src_none: "Belum diisi", src_referral: "Rujukan", src_roadshow: "Roadshow", src_exhibition: "Pameran", src_store: "Kedai jenama", src_online: "Dalam talian", src_walkin: "Datang sendiri", src_existing: "Pelanggan sedia ada", src_other: "Lain-lain",
   fl_ref: "Dirujuk oleh", fl_ref_ph: "Taip nama atau pilih daripada senarai", d_src: "Sumber", d_refs: "Merujuk", refs_n: "{n} kawan",
   k_ref_thanks: "Terima kasih kepada perujuk", tip_ref_thanks: "Ucap terima kasih sahaja; jangan dedahkan apa yang dibeli oleh kawannya, demi privasi kedua-dua pelanggan.", h_refwin: "Rujukannya menjadi pelanggan: {x}",
   r_arrears2: "💰 Tunggakan: {n} (≥30h {a} | ≥60h {b} | ≥90h {c})", r_svc: "🛠️ Isu servis: baharu {a} | belum selesai {b}", r_ref: "🤝 Rujukan: lead baharu {a} | berjaya {b}",
@@ -1764,6 +1769,43 @@ Object.assign(I18N.ms, {
   sil_replied: "Balasan direkod; susulan hari ini dibatalkan 👍",
   r_sil: "🔕 3+ tiada balasan berturut: {a} | disejukkan: {b}", bd_s_sil: "🔕 Pelanggan pasukan dihentikan: {a}, disejukkan: {b} (3+ tiada balasan berturut)"
 });
+/* ---------- v2.3: paste a registration, fill the form ---------- */
+Object.assign(I18N.zh, {
+  rg_title: "📋 贴上客户资料，自动填写",
+  rg_hint: "把客户发来的 COWAY REGISTRATION（姓名、IC、地址、电话、Email）整段贴在这里，按「自动识别并填入」。填好后请检查，再按「保存」。",
+  rg_ph: "➡️ COWAY REGISTRATION ⬅️\n1️⃣Name: \n2️⃣IC No: \n3️⃣Installation Address: \n4️⃣Contact Number: \nFirst contact - \nSecond contact - \n5️⃣Email Address - ",
+  rg_btn: "自动识别并填入", rg_none: "认不出资料。请确认贴上的是客户资料，或自己填写。",
+  rg_done: "已填入：{x}。请检查后再保存。", rg_dup: "这个号码已经是客户「{name}」。要更新他的资料，请到他的客户页按「编辑」。",
+  rg_bad_ic: "IC 号码看起来不完整，请检查", rg_n2: "第二联络",
+  rg_f_name: "姓名", rg_f_phone: "电话", rg_f_phone2: "第二联络（写在备注）", rg_f_ic: "IC", rg_f_addr: "地址", rg_f_area: "地区", rg_f_email: "Email",
+  fs_reg: "登记资料", fl_ic: "IC 号码", fl_ic_ph: "例：830517-14-5548", fl_addr: "安装地址", fl_email: "Email",
+  reg_note: "IC、地址和 Email 只存在你的手机（和你自己的 Google Drive）。不要转发给别人。",
+  d_ic: "IC", d_addr: "安装地址", d_email: "Email", d_ic_show: "显示", d_ic_hide: "隐藏"
+});
+Object.assign(I18N.en, {
+  rg_title: "📋 Paste customer details to fill in",
+  rg_hint: "Paste the whole COWAY REGISTRATION message the customer sent (name, IC, address, phone, email) and tap “Read and fill in”. Check the form, then tap “Save”.",
+  rg_ph: "➡️ COWAY REGISTRATION ⬅️\n1️⃣Name: \n2️⃣IC No: \n3️⃣Installation Address: \n4️⃣Contact Number: \nFirst contact - \nSecond contact - \n5️⃣Email Address - ",
+  rg_btn: "Read and fill in", rg_none: "Couldn't find any details. Check that you pasted the customer's message, or fill in the form yourself.",
+  rg_done: "Filled in: {x}. Check before saving.", rg_dup: "This number already belongs to “{name}”. To update their details, open their page and tap Edit.",
+  rg_bad_ic: "The IC number looks incomplete, please check", rg_n2: "Second contact",
+  rg_f_name: "name", rg_f_phone: "phone", rg_f_phone2: "second contact (in notes)", rg_f_ic: "IC", rg_f_addr: "address", rg_f_area: "area", rg_f_email: "email",
+  fs_reg: "Registration details", fl_ic: "IC number", fl_ic_ph: "e.g. 830517-14-5548", fl_addr: "Installation address", fl_email: "Email",
+  reg_note: "IC, address and email are kept only on your phone (and your own Google Drive). Don't forward them to anyone.",
+  d_ic: "IC", d_addr: "Installation address", d_email: "Email", d_ic_show: "Show", d_ic_hide: "Hide"
+});
+Object.assign(I18N.ms, {
+  rg_title: "📋 Tampal maklumat pelanggan untuk isi automatik",
+  rg_hint: "Tampal keseluruhan mesej COWAY REGISTRATION daripada pelanggan (nama, IC, alamat, telefon, emel) dan tekan “Baca dan isi”. Semak borang, kemudian tekan “Simpan”.",
+  rg_ph: "➡️ COWAY REGISTRATION ⬅️\n1️⃣Name: \n2️⃣IC No: \n3️⃣Installation Address: \n4️⃣Contact Number: \nFirst contact - \nSecond contact - \n5️⃣Email Address - ",
+  rg_btn: "Baca dan isi", rg_none: "Tiada maklumat dikenal pasti. Pastikan anda tampal mesej pelanggan, atau isi borang sendiri.",
+  rg_done: "Telah diisi: {x}. Semak sebelum simpan.", rg_dup: "Nombor ini sudah milik “{name}”. Untuk kemas kini, buka halaman mereka dan tekan Edit.",
+  rg_bad_ic: "Nombor IC nampak tidak lengkap, sila semak", rg_n2: "Hubungan kedua",
+  rg_f_name: "nama", rg_f_phone: "telefon", rg_f_phone2: "hubungan kedua (dalam catatan)", rg_f_ic: "IC", rg_f_addr: "alamat", rg_f_area: "kawasan", rg_f_email: "emel",
+  fs_reg: "Maklumat pendaftaran", fl_ic: "Nombor IC", fl_ic_ph: "cth. 830517-14-5548", fl_addr: "Alamat pemasangan", fl_email: "Emel",
+  reg_note: "IC, alamat dan emel hanya disimpan dalam telefon anda (dan Google Drive anda sendiri). Jangan hantar kepada sesiapa.",
+  d_ic: "IC", d_addr: "Alamat pemasangan", d_email: "Emel", d_ic_show: "Tunjuk", d_ic_hide: "Sorok"
+});
 /* ---------- v2.1: which WhatsApp sends ---------- */
 Object.assign(I18N.zh, {
   wa_title: "📲 用哪一个 WhatsApp 发送",
@@ -1884,11 +1926,11 @@ const KEY = "wst_crm_v1";
 const LANGS = ["zh", "en", "ms"];
 const LANG_BADGE = { zh: "中", en: "EN", ms: "BM" };
 const LANG_NAME = { zh: "中文", en: "English", ms: "BM" };
-const FIELDS = ["id", "name", "phone", "lang", "stage", "leadDate", "interest", "products", "bday", "area", "notes", "consent", "consentAt", "consentHow", "optout", "optoutAt", "arrears", "arrearsSince", "status", "pauseUntil", "appts", "fu", "fest", "src", "refBy", "refName", "svcIssue", "thx", "demo", "createdAt", "updatedAt"];
+const FIELDS = ["id", "name", "phone", "lang", "stage", "leadDate", "interest", "products", "bday", "area", "ic", "addr", "email", "notes", "consent", "consentAt", "consentHow", "optout", "optoutAt", "arrears", "arrearsSince", "status", "pauseUntil", "appts", "fu", "fest", "src", "refBy", "refName", "svcIssue", "thx", "demo", "createdAt", "updatedAt"];
 const PFIELDS = ["id", "cat", "model", "plan", "pkg", "install", "approx", "svc", "ov", "st", "keyinAt", "planAt", "cancelAt", "cancelWhy", "orderNo", "nt", "chk"];
 const CX_WHY = ["stock", "verify", "customer", "other"];
 const NTF_KEYS = ["et", "pay", "dt"];
-const SRC_KEYS = ["referral", "roadshow", "online", "walkin", "existing", "other"];
+const SRC_KEYS = ["referral", "roadshow", "exhibition", "store", "online", "walkin", "existing", "other"];
 /* tasks this many days late are no longer worth sending */
 const STALE = { bday: 7, cus_d1: 7, anniv: 14, ref_thanks: 14, svc_chk: 21 };
 const FEST_KEYS = FESTS.map(f => f.k);
@@ -1951,6 +1993,85 @@ function rel(s, td) {
   if (n === 1) return t("tomorrow");
   if (n > 14) return fmtDate(s);
   return n < 0 ? t("days_ago", { n: -n }) : t("in_days", { n: n });
+}
+/* read a pasted registration message: labelled lines first, patterns as a fallback */
+const RG_LAB = [
+  ["name", /^(?:customer\s*)?(?:full\s*)?(?:name|nama(?:\s*penuh)?|姓名|名字|客户姓名)\b/i],
+  ["ic", /^(?:ic|nric|mykad|i\/c|ic\s*no|no\.?\s*(?:ic|kp)|kad\s*pengenalan|身份证|ic\s*号码)/i],
+  ["addr", /^(?:installation\s*address|install(?:ation)?\s*add?r?|address|alamat(?:\s*pemasangan)?|安装地址|地址)/i],
+  ["phone2", /^(?:second|2nd|kedua|第二)\s*(?:contact|no\.?|number|nombor|联络|联系)?/i],
+  ["phone", /^(?:first\s*contact|1st\s*contact|contact(?:\s*(?:number|no\.?))?|phone(?:\s*(?:number|no\.?))?|tel(?:efon)?|h\/?p|mobile|no\.?\s*tel(?:efon)?|电话|联络号码|手机)/i],
+  ["email", /^(?:e-?mail(?:\s*address)?|emel|电邮|邮箱)/i],
+  ["docs", /^(?:documents?\s*required|dokumen|所需文件)/i]
+];
+function regParse(raw) {
+  const out = {}, lines = String(raw || "").replace(/\r/g, "").split("\n");
+  let cur = "";
+  const clean = l => l.replace(/[\u2B05\u27A1\uFE0F\u20E3]/g, "").replace(/^\s*(?:\d{1,2}(?:[.)]\s*|(?=[A-Za-z\u4e00-\u9fff]))|[*#•\-–]+\s*)/, "").replace(/^\s*[\u{1F300}-\u{1FAFF}\u2600-\u27BF]+\s*/u, "").trim();
+  lines.forEach(line => {
+    let l = clean(line);
+    if (!l || /^coway\s*registration$/i.test(l.replace(/[^a-z ]/gi, "").trim())) { if (!l) cur = cur === "addr" ? "addr" : cur; return; }
+    let hit = null;
+    for (const [k, re] of RG_LAB) { const m = l.match(re); if (m) { hit = k; l = l.slice(m[0].length).replace(/^[\s:：\-–=]+/, "").trim(); break; } }
+    if (hit) {
+      cur = hit;
+      if (hit === "phone" && !l) return;
+      if (l) out[hit] = out[hit] && hit === "addr" ? out[hit] + ", " + l : (out[hit] && hit !== "addr" ? out[hit] : l);
+      return;
+    }
+    if (cur === "addr" && !/^\d+\.\s*ic\s*photo/i.test(l)) { out.addr = out.addr ? out.addr + ", " + l : l; return; }
+    if (cur === "phone" && !out.phone) { out.phone = l; return; }
+  });
+  /* fallbacks when the customer didn't follow the template */
+  const all = lines.join("\n");
+  if (!out.ic) { const m = all.match(/\b(\d{6})[\s-]?(\d{2})[\s-]?(\d{4})\b/); if (m) out.ic = m[0]; }
+  if (!out.email) { const m = all.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); if (m) out.email = m[0]; }
+  if (!out.phone) {
+    const icDigits = out.ic ? out.ic.replace(/\D/g, "") : "";
+    const ph = (all.match(/(?:\+?6?0|\b0)1\d[\s-]?\d{3,4}[\s-]?\d{4}\b/g) || []).filter(x => x.replace(/\D/g, "") !== icDigits);
+    if (ph[0]) out.phone = ph[0]; if (ph[1] && !out.phone2) out.phone2 = ph[1];
+  }
+  if (out.email) { const m = out.email.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); out.email = m ? m[0] : ""; }
+  if (out.ic) { const d = out.ic.replace(/\D/g, ""); out.icOk = d.length === 12; out.ic = d.length === 12 ? d.slice(0, 6) + "-" + d.slice(6, 8) + "-" + d.slice(8) : out.ic.trim(); }
+  ["phone", "phone2"].forEach(k => { if (out[k]) { const n = normPhone(out[k].replace(/[^\d+]/g, "")); if (validPhone(n)) out[k] = n; else delete out[k]; } });
+  if (out.addr) { out.addr = out.addr.replace(/\s*,\s*,/g, ",").replace(/,\s*$/, "").trim(); out.area = areaFromAddr(out.addr); }
+  if (out.name) out.name = out.name.replace(/\s+/g, " ").slice(0, 80);
+  delete out.docs;
+  Object.keys(out).forEach(k => { if (out[k] === "" || out[k] === undefined) delete out[k]; });
+  return out;
+}
+/* "No 12, Jalan X, Taman Y, 47100 Puchong, Selangor" → "Puchong" */
+function areaFromAddr(a) {
+  const m = a.match(/\b\d{5}\s*,?\s*([A-Za-z][A-Za-z .'-]{1,40}?)(?:\s*,|\s*$|\s+(?:Selangor|Kuala Lumpur|W\.?P\.?|Wilayah|Johor|Penang|Pulau Pinang|Perak|Pahang|Kedah|Kelantan|Terengganu|Melaka|Malacca|Negeri Sembilan|Sabah|Sarawak|Perlis|Putrajaya|Labuan)\b)/i);
+  if (m) return m[1].trim().slice(0, 60);
+  const parts = a.split(",").map(x => x.trim()).filter(Boolean);
+  return parts.length >= 2 ? parts[parts.length - 2].replace(/^\d{5}\s*/, "").slice(0, 60) : "";
+}
+const maskIc = ic => { const d = String(ic || "").replace(/\D/g, ""); return d.length >= 4 ? "••••••-••-" + d.slice(-4) : ic; };
+function regFill() {
+  const ta = document.getElementById("f_reg"), box = document.getElementById("rgmsg");
+  const r = regParse(ta ? ta.value : "");
+  const got = [], set = (id, v) => { const el = document.getElementById(id); if (el && v) { el.value = v; el.classList.add("filled"); return true; } return false; };
+  if (set("f_name", r.name)) got.push(t("rg_f_name"));
+  if (r.phone) {
+    const fid = document.querySelector('[data-a="fsave"]'), myId = fid ? fid.dataset.id : "";
+    const dup = DB.customers.find(x => x.phone === r.phone && x.id !== myId && !x.demo);
+    if (dup) { box.className = "sp err"; box.textContent = t("rg_dup", { name: dup.name }); box.hidden = false; return; }
+    if (set("f_phone", showPhone(r.phone))) got.push(t("rg_f_phone"));
+  }
+  if (set("f_ic", r.ic)) got.push(t("rg_f_ic"));
+  if (set("f_addr", r.addr)) got.push(t("rg_f_addr"));
+  if (set("f_email", r.email)) got.push(t("rg_f_email"));
+  const ar = document.getElementById("f_area");
+  if (r.area && ar && !ar.value.trim()) { set("f_area", r.area); got.push(t("rg_f_area")); }
+  if (r.phone2) {
+    const nt = document.getElementById("f_notes"), line = t("rg_n2") + "：" + showPhone(r.phone2);
+    if (nt && nt.value.indexOf(showPhone(r.phone2)) < 0) { nt.value = (nt.value.trim() ? nt.value.trim() + "\n" : "") + line; nt.classList.add("filled"); }
+    got.push(t("rg_f_phone2"));
+  }
+  if (!got.length) { box.className = "sp err"; box.textContent = t("rg_none"); box.hidden = false; return; }
+  box.className = "sp ok"; box.textContent = t("rg_done", { x: got.join(L === "zh" ? "、" : ", ") }) + (r.ic && !r.icOk ? " ⚠️ " + t("rg_bad_ic") : ""); box.hidden = false;
+  if (r.ic || r.addr || r.email) { const fsr = document.getElementById("fsreg"); if (fsr) fsr.open = true; }
 }
 function normPhone(raw) {
   let s = String(raw || "").trim().replace(/[\s\-().]/g, "");
@@ -3903,6 +4024,9 @@ function openCustomer(id) {
   if (c.bday) rows.push([t("d_bday"), bdayLabel(c.bday)]);
   if ((c.fest || []).length) rows.push([t("d_fest"), c.fest.map(k => festE(k) + " " + t("fest_" + k)).join(L === "zh" ? "、" : ", ")]);
   if (c.area) rows.push([t("d_area"), c.area]);
+  if (c.ic) rows.push([t("d_ic"), '<span id="icv" data-m="' + esc(maskIc(c.ic)) + '" data-f="' + esc(c.ic) + '">' + esc(maskIc(c.ic)) + '</span> <button type="button" class="linkbtn" data-a="icshow">' + esc(t("d_ic_show")) + "</button>", true]);
+  if (c.addr) rows.push([t("d_addr"), c.addr]);
+  if (c.email) rows.push([t("d_email"), c.email]);
   const fn = fuOpen(c)[0];
   if (fn) rows.push([t("d_fu_next"), fmtDate(fn.at)]);
   if (c.src) rows.push([t("d_src"), t("src_" + c.src) + (c.src === "referral" && refNameOf(c) ? (L === "zh" ? "（" : " (") + refNameOf(c) + (L === "zh" ? "）" : ")") : "")]);
@@ -3911,7 +4035,7 @@ function openCustomer(id) {
   if (c.stage === "customer" && c.arrears) { const n = arrDays(c); if (n >= 0) rows.push([t("d_arrears"), arrLabel(n)]); }
   rows.push([t("d_consent"), c.consent ? t("consent_yes_at", { d: fmtDate(c.consentAt) || "—", h: t("how_" + (c.consentHow || "other")) }) : t("consent_no")]);
   if (c.optout) rows.push([t("optout_flag"), fmtDate(c.optoutAt) || "—"]);
-  b += '<dl class="dl" style="margin-top:16px">' + rows.map(r => "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>").join("") + "</dl>";
+  b += '<dl class="dl" style="margin-top:16px">' + rows.map(r => "<div><dt>" + esc(r[0]) + "</dt><dd>" + (r[2] ? r[1] : esc(r[1])) + "</dd></div>").join("") + "</dl>";
   if (c.svcIssue) b += '<div class="fillcard warnbox"><span>🛠️ ' + esc(t("svc_open", { d: fmtDate(c.svcIssue.at) }) + (c.svcIssue.note ? (L === "zh" ? "：" : ": ") + c.svcIssue.note : "")) +
     '</span><button type="button" class="btn" data-a="svcDone" data-id="' + esc(c.id) + '">✅ ' + esc(t("svc_fixed")) + "</button></div>";
   if (c.notes) b += '<div class="card"><h3 class="small muted" style="font-size:13px;margin:0 0 4px">' + esc(t("d_notes")) + '</h3><p class="notes" style="margin:0">' + esc(c.notes) + "</p></div>";
@@ -3983,7 +4107,11 @@ function openForm(id, opts) {
   if (!shown.length) shown.push(newProduct(c.products, c.interest || "WP", kst));
   if (opts.addProduct) shown.push(newProduct(c.products.concat(shown), "WP", kst));
   const bm = c.bday ? +c.bday.slice(0, 2) : "", bd = c.bday ? +c.bday.slice(3) : "";
-  let f = '<div id="form" data-stage="' + esc(c.stage) + '" data-consent="' + (c.consent ? "1" : "") + '" data-hid="' + esc(hid.map(p => p.id).join(",")) + '" data-src="' + esc(c.src || "") + '">';
+  let f = "";
+  f += '<div class="rgbox"><h4>' + esc(t("rg_title")) + '</h4><p class="small muted" style="margin-top:0">' + esc(t("rg_hint")) + "</p>" +
+    '<textarea id="f_reg" rows="5" placeholder="' + esc(t("rg_ph")) + '" aria-label="' + esc(t("rg_title")) + '"></textarea>' +
+    '<button type="button" class="btn primary block" data-a="regfill" style="margin-top:8px">' + esc(t("rg_btn")) + '</button><p id="rgmsg" class="sp" hidden></p></div>';
+  f += '<div id="form" data-stage="' + esc(c.stage) + '" data-consent="' + (c.consent ? "1" : "") + '" data-hid="' + esc(hid.map(p => p.id).join(",")) + '" data-src="' + esc(c.src || "") + '">';
   f += '<div class="fs"><h4>' + esc(t("fs_basic")) + "</h4>" +
     field(t("fl_name"), '<input type="text" id="f_name" maxlength="80" value="' + esc(c.name) + '" placeholder="' + esc(t("fl_name_ph")) + '">') +
     field(t("fl_phone"), '<input type="tel" id="f_phone" inputmode="tel" value="' + esc(c.phone ? showPhone(c.phone) : "") + '" placeholder="' + esc(t("fl_phone_ph")) + '">') +
@@ -4004,6 +4132,11 @@ function openForm(id, opts) {
     '<div class="field"><span class="lab">' + esc(t("fl_fest")) + '</span><div class="festchips">' + FESTS.map(x => '<label class="fchip"><input type="checkbox" class="f-fest" value="' + x.k + '"' +
       ((c.fest || []).indexOf(x.k) >= 0 ? " checked" : "") + "><span>" + x.e + " " + esc(t("fest_" + x.k)) + "</span></label>").join("") + '</div><span class="hint">' + esc(t("fest_hint")) + "</span></div>" +
     field(t("fl_area"), '<input type="text" id="f_area" maxlength="60" value="' + esc(c.area) + '" placeholder="' + esc(t("fl_area_ph")) + '">') +
+    '<details class="fsreg" id="fsreg"' + (c.ic || c.addr || c.email ? " open" : "") + "><summary>" + esc(t("fs_reg")) + "</summary>" +
+    field(t("fl_ic"), '<input type="text" id="f_ic" maxlength="20" autocomplete="off" value="' + esc(c.ic || "") + '" placeholder="' + esc(t("fl_ic_ph")) + '">') +
+    field(t("fl_addr"), '<textarea id="f_addr" maxlength="300" rows="3">' + esc(c.addr || "") + "</textarea>") +
+    field(t("fl_email"), '<input type="email" id="f_email" maxlength="80" autocomplete="off" value="' + esc(c.email || "") + '">') +
+    '<p class="small muted">🔒 ' + esc(t("reg_note")) + "</p></details>" +
     field(t("fl_notes"), '<textarea id="f_notes" maxlength="1000" placeholder="' + esc(t("fl_notes_ph")) + '">' + esc(c.notes) + "</textarea>") + "</div>";
   f += '<div class="fs"><h4>' + esc(t("fs_consent")) + "</h4>" +
     '<label class="check"><input type="checkbox" id="f_consent" data-ch="fconsent"' + (c.consent ? " checked" : "") + "><span><b>" + esc(t("fl_consent")) + '</b><span class="hint">' + esc(t("fl_consent_hint")) + "</span></span></label>" +
@@ -4076,6 +4209,9 @@ function saveForm(id) {
   const bm = +val("f_bm"), bd = +val("f_bd");
   rec.bday = bm && bd ? pad(bm) + "-" + pad(bd) : "";
   rec.area = val("f_area").slice(0, 60);
+  rec.ic = val("f_ic").slice(0, 20) || undefined;
+  rec.addr = (g("f_addr") ? g("f_addr").value : "").trim().slice(0, 300) || undefined;
+  rec.email = val("f_email").slice(0, 80) || undefined;
   const src = val("f_src");
   rec.src = SRC_KEYS.indexOf(src) >= 0 ? src : undefined;
   rec.refBy = undefined; rec.refName = undefined;
@@ -4726,7 +4862,7 @@ function csvCell(v) {
 }
 function toCsv() {
   const cols = ["name", "phone", "lang", "stage", "category", "model", "plan", "package", "install_date", "install_approx", "service_cycle", "birthday", "area", "consent", "consent_date", "optout", "arrears", "lead_date", "notes",
-    "order_status", "keyin_date", "planned_install", "cancel_date", "cancel_reason", "festivals", "source", "referrer", "order_no", "next_followup", "followup_note"];
+    "order_status", "keyin_date", "planned_install", "cancel_date", "cancel_reason", "festivals", "source", "referrer", "order_no", "next_followup", "followup_note", "ic", "address", "email"];
   const lines = [cols.join(",")];
   DB.customers.filter(c => !c.demo).forEach(c => {
     const ps = (c.products || []).length ? c.products : [null], fn = fuOpen(c)[0];
@@ -4734,7 +4870,7 @@ function toCsv() {
       p ? p.install : "", p && p.approx ? "yes" : "", p ? p.svc : "", c.bday || "", c.area || "", c.consent ? "yes" : "", c.consentAt || "", c.optout ? "yes" : "",
       c.arrears ? "yes" : "", c.stage === "lead" ? c.leadDate || "" : "", c.notes || "",
       p ? (p.st === "keyin" ? "keyin" : p.st === "cancel" ? "cancelled" : "installed") : "", (p && p.keyinAt) || "", (p && p.planAt) || "", (p && p.cancelAt) || "", (p && p.cancelWhy) || "",
-      (c.fest || []).join(";"), c.src || "", refNameOf(c), (p && p.orderNo) || "", fn ? fn.at : "", fn ? fn.note : ""].map(csvCell).join(",")));
+      (c.fest || []).join(";"), c.src || "", refNameOf(c), (p && p.orderNo) || "", fn ? fn.at : "", fn ? fn.note : "", c.ic || "", c.addr || "", c.email || ""].map(csvCell).join(",")));
   });
   return "\ufeff" + lines.join("\r\n");
 }
@@ -4798,7 +4934,7 @@ function srcFrom(s) {
   const v = String(s || "").trim().toLowerCase();
   if (!v) return undefined;
   if (SRC_KEYS.indexOf(v) >= 0) return v;
-  return /refer|转介|介绍|rujuk/.test(v) ? "referral" : /roadshow|路演|booth|expo/.test(v) ? "roadshow" : /online|facebook|fb|tiktok|instagram|\big\b|网|web|google/.test(v) ? "online" :
+  return /refer|转介|介绍|rujuk/.test(v) ? "referral" : /exhibit|expo|pameran|展览|展会|博览/.test(v) ? "exhibition" : /brand ?store|brand ?shop|showroom|kedai jenama|品牌店|门店|陈列室/.test(v) ? "store" : /roadshow|路演|booth/.test(v) ? "roadshow" : /online|facebook|fb|tiktok|instagram|\big\b|网|web|google/.test(v) ? "online" :
     /walk|门市|上门|店/.test(v) ? "walkin" : /existing|老客户|repeat/.test(v) ? "existing" : "other";
 }
 function parseFest(s) {
@@ -4818,6 +4954,7 @@ function sanitizeCustomer(c) {
   o.phone = normPhone(o.phone);
   o.notes = String(o.notes || "").slice(0, 1000);
   o.area = String(o.area || "").slice(0, 60);
+  ["ic", "addr", "email"].forEach(k => { if (o[k] !== undefined) { o[k] = String(o[k] || "").slice(0, k === "addr" ? 300 : 80); if (!o[k]) delete o[k]; } });
   return migrateCustomer(o);
 }
 function importCsv(txt) {
@@ -4834,7 +4971,7 @@ function importCsv(txt) {
     notes: col(["notes", "note", "catatan", "备注"]), consent: col(["consent", "promo_consent", "同意"]), cdate: col(["consent_date"]),
     optout: col(["optout", "opt_out", "opt-out"]), arrears: col(["arrears", "tunggakan", "欠款"]), lead: col(["lead_date", "leaddate"]),
     ost: col(["order_status", "订单状态"]), kin: col(["keyin_date", "key-in date"]), pln: col(["planned_install", "预计安装"]), cxd: col(["cancel_date"]), cxr: col(["cancel_reason"]),
-    fest: col(["festivals", "festival", "节日"]), ono: col(["order_no", "order no", "order number", "no pesanan", "订单号"]), fud: col(["next_followup", "followup_date", "跟进日期"]), fun: col(["followup_note", "followup_remark", "跟进备注"]), src: col(["source", "lead_source", "来源", "sumber"]), ref: col(["referrer", "referred_by", "介绍人"])
+    fest: col(["festivals", "festival", "节日"]), ono: col(["order_no", "order no", "order number", "no pesanan", "订单号"]), fud: col(["next_followup", "followup_date", "跟进日期"]), fun: col(["followup_note", "followup_remark", "跟进备注"]), ic: col(["ic", "nric", "ic no", "ic_no", "身份证"]), addr: col(["address", "installation address", "alamat", "地址", "安装地址"]), email: col(["email", "e-mail", "emel", "电邮"]), src: col(["source", "lead_source", "来源", "sumber"]), ref: col(["referrer", "referred_by", "介绍人"])
   };
   if (ix.name < 0 || ix.phone < 0) throw new Error("csv");
   const byPhone = new Map(DB.customers.map(c => [c.phone, c]));
@@ -4873,7 +5010,7 @@ function importCsv(txt) {
     const lg = g("lang").toLowerCase();
     if (prod && prod.orderNo && findOrderNo(prod.orderNo, null, null)) delete prod.orderNo;
     c = migrateCustomer({ id: uid(), name: name.slice(0, 80), phone: phone, lang: LANGS.includes(lg) ? lg : /bm|malay|melayu/.test(lg) ? "ms" : /eng/.test(lg) ? "en" : /中|chinese|cn/.test(lg) ? "zh" : guessLang(name),
-      stage: stage, products: prod && stage !== "lead" ? [Object.assign(prod, { id: "p1" })] : [], bday: toMD(g("bday")), area: g("area").slice(0, 60), notes: g("notes").slice(0, 1000),
+      stage: stage, products: prod && stage !== "lead" ? [Object.assign(prod, { id: "p1" })] : [], bday: toMD(g("bday")), area: g("area").slice(0, 60), ic: g("ic").slice(0, 20) || undefined, addr: g("addr").slice(0, 300) || undefined, email: g("email").slice(0, 80) || undefined, notes: g("notes").slice(0, 1000),
       consent: yes(g("consent")), optout: yes(g("optout")), arrears: yes(g("arrears")), fest: fs, src: srcFrom(g("src")), createdAt: stamp() });
     if (c.src === "referral" && g("ref")) { const m = DB.customers.find(x => x.name === g("ref")); if (m) c.refBy = m.id; else c.refName = g("ref").slice(0, 60); }
     if (stage === "lead") { c.leadDate = toISO(g("lead")) || today(); c.interest = cat; }
@@ -5063,6 +5200,8 @@ const ACT = {
   call: (el, e, v, id) => { logIt(id, "call"); save(); },
   note: (el, e, v, id) => { const x = val("nnote"); if (!x) return; logIt(id, "note", "", x.slice(0, 500)); save(); toast(t("note_saved")); openCustomer(id); },
   fsave: (el, e, v, id) => saveForm(id || null),
+  regfill: () => regFill(),
+  icshow: el => { const sp = document.getElementById("icv"); if (!sp) return; const on = sp.textContent === sp.dataset.m; sp.textContent = on ? sp.dataset.f : sp.dataset.m; el.textContent = t(on ? "d_ic_hide" : "d_ic_show"); },
   fdel: (el, e, v, id) => confirmBox(t("del_confirm"), t("del_btn"), () => { deleteCustomer(id); save(); closeSheet(); toast(t("deleted")); }, true),
   addp: () => {
     const list = document.getElementById("plist");
