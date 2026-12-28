@@ -438,7 +438,7 @@ const CONFIG = {
   TEAM_CODE: "WST2026",          // 团队通行码（不分大小写）
   SHARE_URL: "",                 // 留空 = 自动用目前的网址（用于日历提醒）
   GOOGLE_CLIENT_ID: "1071348464051-rn353u94f280mp5cm2c8ao7f1j7d63b0.apps.googleusercontent.com",          // Google Cloud OAuth Client ID；留空 = 不显示自动同步
-  VERSION: "v2.3 同步版 (2026-12-17)",
+  VERSION: "v2.4 同步版 (2026-12-28)",
   KIT_URL: "https://claude.ai/artifact/5d9YfJwChAGxyYo45fRXf5",   // HP Quick Start Kit（密码问 HM；内含价格，不转发给客户）
   CATALOGUE: "Coway Complete Product Catalogue 9th Edition (2026 09/10)",
   RULES_REF: "Sales Strategy memo 04/06/2026",
@@ -1926,7 +1926,56 @@ const KEY = "wst_crm_v1";
 const LANGS = ["zh", "en", "ms"];
 const LANG_BADGE = { zh: "中", en: "EN", ms: "BM" };
 const LANG_NAME = { zh: "中文", en: "English", ms: "BM" };
-const FIELDS = ["id", "name", "phone", "lang", "stage", "leadDate", "interest", "products", "bday", "area", "ic", "addr", "email", "notes", "consent", "consentAt", "consentHow", "optout", "optoutAt", "arrears", "arrearsSince", "status", "pauseUntil", "appts", "fu", "fest", "src", "refBy", "refName", "svcIssue", "thx", "demo", "createdAt", "updatedAt"];
+/* ---------- v2.4: customers with a WhatsApp username but no phone number yet ---------- */
+Object.assign(I18N.zh, {
+  fl_phone: "电话号码", fl_un: "WhatsApp username（没有电话才需要）", fl_un_ph: "例：@meiling.tan",
+  un_hint: "电话和 username 填一个就可以。拿到电话后，再回来补上。",
+  err_contact: "请填电话号码，或 WhatsApp username", err_un: "username 格式不对：3–35 个英文字母、数字、点或下划线，至少一个字母",
+  err_dup_un: "这个 username 已经是客户「{name}」。", q_badphone: "没有电话也没有 username，先编辑客户资料。",
+  un_badge: "📵 未有电话", f_noph: "未有电话", d_un: "username",
+  un_send: "讯息会自动复制。如果没有打开他的聊天，回到 WhatsApp 原本的聊天，长按贴上就可以发。",
+  un_box_t: "📵 还没有这位客户的电话", un_box_p: "客户可以更改 username，改了就可能找不到他。先礼貌地要电话号码：",
+  un_ask: "发讯息要电话", un_copy: "复制讯息", un_got: "已拿到，补上电话",
+  wab_2: "找到 {name}（{phone}）", wab_2n: "找到这个客户：{phone}", wab_t_un: "📋 username 已复制",
+  rg_f_un: "username", rg_same: "⚠️ 名单里已有同名、还没有电话的客户「{name}」。如果是同一位，请到他的客户页按「编辑」再贴上，跟进记录才会保留。",
+  qa_hint: "一行一位客户。要有电话，或 @username；型号、安装年月、配套有就写，系统会自己认。",
+  qa_w_phone: "缺电话或 @username", qa_w_noph: "未有电话"
+});
+Object.assign(I18N.en, {
+  fl_phone: "Phone number", fl_un: "WhatsApp username (only if no phone number)", fl_un_ph: "e.g. @meiling.tan",
+  un_hint: "Either a phone number or a username is enough. Add the phone number once you have it.",
+  err_contact: "Enter a phone number or a WhatsApp username", err_un: "Check the username: 3–35 letters, numbers, dots or underscores, with at least one letter",
+  err_dup_un: "This username already belongs to “{name}”.", q_badphone: "No phone number or username. Edit the customer first.",
+  un_badge: "📵 No phone yet", f_noph: "No phone yet", d_un: "Username",
+  un_send: "The message is copied for you. If their chat doesn't open, go back to your existing chat in WhatsApp, then long-press and paste.",
+  un_box_t: "📵 No phone number for this customer yet", un_box_p: "Customers can change their username, and then you may lose them. Ask politely for the phone number first:",
+  un_ask: "Ask on WhatsApp", un_copy: "Copy message", un_got: "Got it, add the number",
+  wab_2: "Find {name} ({phone})", wab_2n: "Find this customer: {phone}", wab_t_un: "📋 Username copied",
+  rg_f_un: "username", rg_same: "⚠️ You already have “{name}”, with no phone number yet. If it's the same person, open their page, tap Edit and paste there so their history is kept.",
+  qa_hint: "One customer per line. Include a phone number or an @username; add model, install month and package if you have them and they'll be recognised.",
+  qa_w_phone: "needs a phone or @username", qa_w_noph: "no phone yet"
+});
+Object.assign(I18N.ms, {
+  fl_phone: "Nombor telefon", fl_un: "Username WhatsApp (jika tiada nombor telefon)", fl_un_ph: "cth. @meiling.tan",
+  un_hint: "Isi nombor telefon atau username, satu sudah cukup. Tambah nombor telefon apabila sudah dapat.",
+  err_contact: "Isi nombor telefon atau username WhatsApp", err_un: "Semak username: 3–35 huruf, nombor, titik atau garis bawah, sekurang-kurangnya satu huruf",
+  err_dup_un: "Username ini sudah milik “{name}”.", q_badphone: "Tiada nombor telefon atau username. Sunting pelanggan dahulu.",
+  un_badge: "📵 Tiada telefon", f_noph: "Tiada telefon", d_un: "Username",
+  un_send: "Mesej disalin untuk anda. Jika sembang tidak dibuka, kembali ke sembang asal di WhatsApp, tekan lama dan tampal.",
+  un_box_t: "📵 Nombor telefon pelanggan ini belum ada", un_box_p: "Pelanggan boleh menukar username, dan anda mungkin tidak dapat mencarinya lagi. Minta nombor telefon dengan sopan dahulu:",
+  un_ask: "Minta di WhatsApp", un_copy: "Salin mesej", un_got: "Sudah dapat, tambah nombor",
+  wab_2: "Cari {name} ({phone})", wab_2n: "Cari pelanggan ini: {phone}", wab_t_un: "📋 Username disalin",
+  rg_f_un: "username", rg_same: "⚠️ Sudah ada pelanggan “{name}” tanpa nombor telefon. Jika orang yang sama, buka halamannya, tekan Edit dan tampal di sana supaya rekod kekal.",
+  qa_hint: "Satu pelanggan satu baris. Perlu nombor telefon atau @username; tambah model, bulan pemasangan dan pakej jika ada, sistem akan kenal pasti.",
+  qa_w_phone: "perlu telefon atau @username", qa_w_noph: "tiada telefon"
+});
+/* what the HP sends to ask for the number (in the customer's language) */
+const ASK_NUM = {
+  zh: "Hi {name} 😊 我是 {me}。你的 WhatsApp 没有显示电话号码，方便给我你的联络号码吗？之后跟进你的询问、登记和安排安装时会用到，谢谢你 🙏",
+  en: "Hi {name} 😊 It's {me}. Your phone number doesn't show on WhatsApp. May I have your contact number? I'll need it to follow up on your enquiry, for registration and to arrange installation. Thank you 🙏",
+  ms: "Hai {name} 😊 Saya {me}. Nombor telefon anda tidak dipaparkan di WhatsApp. Boleh saya dapatkan nombor untuk dihubungi? Saya perlukannya untuk susulan pertanyaan anda, pendaftaran dan urusan pemasangan. Terima kasih 🙏"
+};
+const FIELDS = ["id", "name", "phone", "un", "lang", "stage", "leadDate", "interest", "products", "bday", "area", "ic", "addr", "email", "notes", "consent", "consentAt", "consentHow", "optout", "optoutAt", "arrears", "arrearsSince", "status", "pauseUntil", "appts", "fu", "fest", "src", "refBy", "refName", "svcIssue", "thx", "demo", "createdAt", "updatedAt"];
 const PFIELDS = ["id", "cat", "model", "plan", "pkg", "install", "approx", "svc", "ov", "st", "keyinAt", "planAt", "cancelAt", "cancelWhy", "orderNo", "nt", "chk"];
 const CX_WHY = ["stock", "verify", "customer", "other"];
 const NTF_KEYS = ["et", "pay", "dt"];
@@ -1997,6 +2046,7 @@ function rel(s, td) {
 /* read a pasted registration message: labelled lines first, patterns as a fallback */
 const RG_LAB = [
   ["name", /^(?:customer\s*)?(?:full\s*)?(?:name|nama(?:\s*penuh)?|姓名|名字|客户姓名)\b/i],
+  ["un", /^(?:whats\s*app\s*)?(?:user\s*name|用户名)/i],
   ["ic", /^(?:ic|nric|mykad|i\/c|ic\s*no|no\.?\s*(?:ic|kp)|kad\s*pengenalan|身份证|ic\s*号码)/i],
   ["addr", /^(?:installation\s*address|install(?:ation)?\s*add?r?|address|alamat(?:\s*pemasangan)?|安装地址|地址)/i],
   ["phone2", /^(?:second|2nd|kedua|第二)\s*(?:contact|no\.?|number|nombor|联络|联系)?/i],
@@ -2036,6 +2086,7 @@ function regParse(raw) {
   ["phone", "phone2"].forEach(k => { if (out[k]) { const n = normPhone(out[k].replace(/[^\d+]/g, "")); if (validPhone(n)) out[k] = n; else delete out[k]; } });
   if (out.addr) { out.addr = out.addr.replace(/\s*,\s*,/g, ",").replace(/,\s*$/, "").trim(); out.area = areaFromAddr(out.addr); }
   if (out.name) out.name = out.name.replace(/\s+/g, " ").slice(0, 80);
+  if (out.un) { out.un = normUser(out.un); if (!validUser(out.un)) delete out.un; }
   delete out.docs;
   Object.keys(out).forEach(k => { if (out[k] === "" || out[k] === undefined) delete out[k]; });
   return out;
@@ -2059,6 +2110,9 @@ function regFill() {
     if (dup) { box.className = "sp err"; box.textContent = t("rg_dup", { name: dup.name }); box.hidden = false; return; }
     if (set("f_phone", showPhone(r.phone))) got.push(t("rg_f_phone"));
   }
+  if (r.un && set("f_un", "@" + r.un)) got.push(t("rg_f_un"));
+  const sv = document.querySelector('[data-a="fsave"]'), nm = String(r.name || "").toLowerCase();
+  const same = nm && !(sv && sv.dataset.id) ? DB.customers.find(x => noPhone(x) && String(x.name).trim().toLowerCase() === nm) : null;
   if (set("f_ic", r.ic)) got.push(t("rg_f_ic"));
   if (set("f_addr", r.addr)) got.push(t("rg_f_addr"));
   if (set("f_email", r.email)) got.push(t("rg_f_email"));
@@ -2070,7 +2124,7 @@ function regFill() {
     got.push(t("rg_f_phone2"));
   }
   if (!got.length) { box.className = "sp err"; box.textContent = t("rg_none"); box.hidden = false; return; }
-  box.className = "sp ok"; box.textContent = t("rg_done", { x: got.join(L === "zh" ? "、" : ", ") }) + (r.ic && !r.icOk ? " ⚠️ " + t("rg_bad_ic") : ""); box.hidden = false;
+  box.className = "sp ok"; box.textContent = t("rg_done", { x: got.join(L === "zh" ? "、" : ", ") }) + (r.ic && !r.icOk ? " ⚠️ " + t("rg_bad_ic") : "") + (same ? " " + t("rg_same", { name: same.name }) : ""); box.hidden = false;
   if (r.ic || r.addr || r.email) { const fsr = document.getElementById("fsreg"); if (fsr) fsr.open = true; }
 }
 function normPhone(raw) {
@@ -2083,6 +2137,19 @@ function normPhone(raw) {
   return s.replace(/\D/g, "");
 }
 const validPhone = n => /^\d{10,15}$/.test(n || "");
+/* WhatsApp username: accepts "@Name", "name" or a pasted wa.me link; stored lower-case without the @ */
+function normUser(raw) {
+  return String(raw || "").trim().replace(/^(?:https?:\/\/)?(?:www\.)?wa\.me\//i, "").replace(/[?#\/].*$/, "").replace(/^@+/, "").trim().toLowerCase();
+}
+const validUser = u => /^[a-z0-9._]{3,35}$/.test(u || "") && /[a-z]/.test(u) && !/^\.|\.$|\.\.|^www/.test(u) && !/\.(com|net|org|my|co|info|biz)$/.test(u);
+/* phone first; username only while there is no phone */
+const waTo = c => (validPhone(c.phone) ? c.phone : validUser(c.un) ? c.un : "");
+const noPhone = c => !c.demo && !validPhone(c.phone);
+const isUn = to => /[a-z]/.test(to || "");
+const showTo = to => (isUn(to) ? "@" + to : "+" + to);
+const showContact = c => (c.phone ? showPhone(c.phone) : c.un ? "@" + c.un : "");
+/* same person already saved? by phone or by username */
+const findDup = (phone, un, id) => DB.customers.find(x => !x.demo && x.id !== id && ((validPhone(phone) && x.phone === phone) || (validUser(un) && x.un === un)));
 function showPhone(n) {
   if (!n) return "";
   if (n.startsWith("60")) { const r = "0" + n.slice(2); return r.slice(0, 3) + "-" + r.slice(3); }
@@ -2098,6 +2165,8 @@ function waUse() { return (IS_ANDROID || IS_IOS) && (DB.wa === "wa" || DB.wa ===
 function waHref(phone, msg) {
   const plain = waLink(phone, msg), use = waUse();
   if (!IS_ANDROID || use === "auto") return plain;
+  if (isUn(phone)) return "intent://wa.me/" + phone + (msg ? "?text=" + encodeURIComponent(msg) : "") +
+    "#Intent;scheme=https;package=" + WA_PKG[use] + ";S.browser_fallback_url=" + encodeURIComponent(plain) + ";end";
   return "intent://send/?phone=" + phone + (msg ? "&text=" + encodeURIComponent(msg) : "") +
     "#Intent;scheme=whatsapp;package=" + WA_PKG[use] + ";S.browser_fallback_url=" + encodeURIComponent(plain) + ";end";
 }
@@ -2111,11 +2180,11 @@ function waAttr(phone, msg, own) {
 }
 /* iPhone + WhatsApp Business: copy, then show the three steps */
 function waIosBox(phone, msg, name) {
-  copyText(msg || "+" + phone);
+  copyText(msg || showTo(phone));
   const bg = document.createElement("div");
   bg.className = "dlg-bg wabox";
-  const steps = [t("wab_1"), name ? t("wab_2", { name: name, phone: phone }) : t("wab_2n", { phone: phone }), msg ? t("wab_3") : t("wab_3n")];
-  bg.innerHTML = '<div class="dlg" role="alertdialog" aria-modal="true"><p><b>' + esc(t(msg ? "wab_t_msg" : "wab_t_num")) + "</b></p>" +
+  const steps = [t("wab_1"), name ? t("wab_2", { name: name, phone: showTo(phone) }) : t("wab_2n", { phone: showTo(phone) }), msg ? t("wab_3") : t("wab_3n")];
+  bg.innerHTML = '<div class="dlg" role="alertdialog" aria-modal="true"><p><b>' + esc(t(msg ? "wab_t_msg" : isUn(phone) ? "wab_t_un" : "wab_t_num")) + "</b></p>" +
     '<ol class="steps" style="margin:8px 0">' + steps.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>" +
     (msg ? '<p class="small muted">' + esc(t("wab_back")) + "</p>" : "") +
     '<div class="btnrow"><a class="btn" href="' + esc(waLink(phone, msg)) + '" target="_blank" rel="noopener" data-x="wa">' + esc(t("wab_wa")) +
@@ -2126,8 +2195,10 @@ function waIosBox(phone, msg, name) {
 }
 /* called from the send buttons that record the task as sent */
 function prepWa(el, e, c, msg) {
-  if (iosBiz()) { e.preventDefault(); waIosBox(c.phone, msg, c.name); return; }
-  const h = waHref(c.phone, msg);
+  const to = waTo(c);
+  if (iosBiz()) { e.preventDefault(); waIosBox(to, msg, c.name); return; }
+  if (isUn(to)) copyText(msg); /* username links don't open everywhere yet: the message is ready to paste */
+  const h = waHref(to, msg);
   el.href = h;
   if (h.indexOf("intent:") === 0) el.removeAttribute("target"); else el.target = "_blank";
 }
@@ -2387,7 +2458,7 @@ function festDateFor(k, td) {
 const festId = (cid, k, d) => cid + "|fest_" + k + "_" + d.slice(0, 4);
 const festOK = c => c.stage !== "closed" && !c.optout;
 const festTagged = k => DB.customers.filter(c => festOK(c) && (c.fest || []).indexOf(k) >= 0);
-const festTodo = (k, d) => festTagged(k).filter(c => (c.demo || validPhone(c.phone)) && !DB.done[festId(c.id, k, d)] && silOK(c));
+const festTodo = (k, d) => festTagged(k).filter(c => (c.demo || waTo(c)) && !DB.done[festId(c.id, k, d)] && silOK(c));
 const upcomingAppt = (c, td) => (c.appts || []).some(a => !a.done && String(a.at).slice(0, 10) >= td);
 
 /* ---------- follow-up engine ---------- */
@@ -3033,6 +3104,7 @@ const langBadge = c => '<span class="badge">' + LANG_BADGE[LANGS.includes(c.lang
 const demoBadge = () => '<span class="badge demo">' + esc(t("demo")) + "</span>";
 function flags(c) {
   let h = c.demo ? demoBadge() : "";
+  if (noPhone(c)) h += '<span class="badge amber">' + esc(t("un_badge")) + "</span>";
   if (c.optout) h += '<span class="badge warn">' + esc(t("optout_flag")) + "</span>";
   if (c.stage === "customer" && c.arrears) { const n = arrDays(c); h += '<span class="badge ' + (arrTier(n) ? "red" : "amber") + '">' + esc(n >= 0 ? arrLabel(n) : t("arrears_flag")) + "</span>"; }
   if (c.svcIssue) h += '<span class="badge red">🛠️ ' + esc(t("svc_flag")) + "</span>";
@@ -3254,6 +3326,7 @@ function custMatch(c, f, td) {
     case "svc": return !!c.svcIssue;
     case "quiet": return !silOK(c, td);
     case "fu": return fuOpen(c).length > 0;
+    case "noph": return noPhone(c);
     default: return true;
   }
 }
@@ -3276,7 +3349,7 @@ function custList(td, tasks) {
   const list = DB.customers.filter(c => custMatch(c, S.cf, td) && (!q ||
     String(c.name).toLowerCase().includes(q) || (c.products || []).some(p => String(p.model || "").toLowerCase().includes(q)) ||
     (ordKey(q).length >= 3 && (c.products || []).some(p => ordKey(p.orderNo).indexOf(ordKey(q)) >= 0)) ||
-    String(c.area || "").toLowerCase().includes(q) || (qd.length >= 3 && String(c.phone || "").includes(qd))));
+    String(c.area || "").toLowerCase().includes(q) || (qd.length >= 3 && String(c.phone || "").includes(qd)) || (q.replace(/^@/, "") && String(c.un || "").includes(q.replace(/^@/, "")))));
   list.sort((a, b) => {
     const x = next[a.id], y = next[b.id];
     if (x && y && x.eff !== y.eff) return x.eff < y.eff ? -1 : 1;
@@ -3288,7 +3361,7 @@ function custList(td, tasks) {
   return '<section class="sec" style="margin-top:4px"><div class="list">' + list.map(c => custRow(c, next[c.id], td)).join("") + "</div></section>";
 }
 function viewCustomers(td, tasks) {
-  const cnt = { all: DB.customers.length, lead: 0, customer: 0, arrears: 0, window: 0, fill: 0, keyin: 0, svc: 0, fu: 0, quiet: 0, closed: 0 };
+  const cnt = { all: DB.customers.length, lead: 0, customer: 0, arrears: 0, window: 0, fill: 0, keyin: 0, svc: 0, fu: 0, quiet: 0, noph: 0, closed: 0 };
   for (const c of DB.customers) {
     if (c.stage === "lead") cnt.lead++; else if (c.stage === "customer") cnt.customer++; else cnt.closed++;
     if (c.stage === "customer" && c.arrears) cnt.arrears++;
@@ -3298,13 +3371,14 @@ function viewCustomers(td, tasks) {
     if (c.svcIssue) cnt.svc++;
     if (fuOpen(c).length) cnt.fu++;
     if (!silOK(c, td)) cnt.quiet++;
+    if (noPhone(c)) cnt.noph++;
   }
   let h = bar(t("cust_title"), '<span class="cnt num">' + DB.customers.length + "</span>") + '<main class="wrap">';
   h += '<section class="sec"><button type="button" class="btn primary block" data-a="add">' + ICON.plus + esc(t("add_customer")) + "</button>" +
     '<div class="btnrow" style="margin-top:10px"><button type="button" class="btn" data-a="quickAdd">' + esc(t("qa_title")) + '</button><button type="button" class="btn" data-a="vcfPick">' + esc(t("vcf_btn")) + "</button></div>" +
     '<input type="file" id="vfile" accept=".vcf,text/vcard,text/x-vcard,text/plain" hidden data-ch="vfile"></section>';
   h += '<div class="search"><input type="search" id="q" data-i="q" value="' + esc(S.q) + '" placeholder="' + esc(t("search_ph")) + '" aria-label="' + esc(t("search_ph")) + '" autocomplete="off"></div>';
-  h += '<div class="chips" role="group">' + ["all", "lead", "customer", "fu", "keyin", "svc", "quiet", "fill", "arrears", "window", "closed"].filter(f => (f !== "fill" && f !== "keyin" && f !== "svc" && f !== "fu" && f !== "quiet") || cnt[f] || S.cf === f).map(f =>
+  h += '<div class="chips" role="group">' + ["all", "lead", "customer", "fu", "noph", "keyin", "svc", "quiet", "fill", "arrears", "window", "closed"].filter(f => (f !== "fill" && f !== "keyin" && f !== "svc" && f !== "fu" && f !== "quiet" && f !== "noph") || cnt[f] || S.cf === f).map(f =>
     '<button type="button" class="chip" data-a="cf" data-v="' + f + '" aria-pressed="' + (S.cf === f) + '">' + esc(t("f_" + f)) + ' <span class="n num">' + cnt[f] + "</span></button>").join("") + "</div>";
   h += '<div id="clist">' + custList(td, tasks) + "</div>";
   return h + foot() + "</main>";
@@ -3366,7 +3440,7 @@ function blastRecipients(td) {
     if (b.lang && (c.lang || "zh") !== b.lang) continue;
     let pid = "";
     if (b.win) { const hit = tradeStates(c, td).find(ts => winMatch(ts, b.win)); if (!hit) continue; pid = hit.p.id; }
-    if (c.optout || (promo && !c.consent) || (b.recent && !fk && (lc[c.id] || "") >= lo7) || (!c.demo && !validPhone(c.phone)) || !silOK(c, td)) { ex++; continue; }
+    if (c.optout || (promo && !c.consent) || (b.recent && !fk && (lc[c.id] || "") >= lo7) || (!c.demo && !waTo(c)) || !silOK(c, td)) { ex++; continue; }
     out.push({ c: c, pid: pid });
   }
   return { out: out, ex: ex };
@@ -3388,7 +3462,7 @@ function blastSummary(td) {
 }
 /* cross-sell: consenting customers who do not own a category yet */
 function xsellBox() {
-  const base = DB.customers.filter(c => c.stage === "customer" && !c.optout && c.consent && (c.demo || validPhone(c.phone)));
+  const base = DB.customers.filter(c => c.stage === "customer" && !c.optout && c.consent && (c.demo || waTo(c)));
   const rows = Object.keys(CATS).filter(k => k !== "OT").map(k => [k, base.filter(c => !(c.products || []).some(p => p.cat === k && p.st !== "cancel")).length]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
   if (!rows.length) return "";
   return '<div class="xs"><p class="small muted" style="margin:0 0 8px">' + esc(t("xs_hint")) + '</p><div class="outs" style="margin:0">' +
@@ -3589,10 +3663,10 @@ function sendArea(c, msg, act, ctx) {
 }
 function sendArea0(c, msg, act, ctx) {
   if (c.demo) return '<button type="button" class="btn wa block" data-a="' + act + '">' + ICON.send + esc(t("q_send")) + "</button>";
-  if (!validPhone(c.phone)) return '<p class="err">' + esc(t("q_badphone")) + "</p>";
+  if (!waTo(c)) return '<p class="err">' + esc(t("q_badphone")) + "</p>";
   if (checkMsg(msg).length && !S.ack[ctx]) return '<button type="button" class="btn warnbtn block" data-a="ckgo" data-v="' + ctx + '">' + esc(t("ck_btn")) + "</button>";
-  return '<a class="btn wa block" id="walink" ' + waAttr(c.phone, msg, true) + ' data-a="' + act + '">' + ICON.send + esc(t("q_send")) +
-    '</a><p class="small muted" style="margin:6px 0 0">' + esc(t("q_nolink")) + "</p>";
+  return '<a class="btn wa block" id="walink" ' + waAttr(waTo(c), msg, true) + ' data-a="' + act + '">' + ICON.send + esc(t("q_send")) +
+    '</a><p class="small muted" style="margin:6px 0 0">' + esc(t(isUn(waTo(c)) ? "un_send" : "q_nolink")) + "</p>";
 }
 function outChips(c) {
   const cur = c.status && c.status.k;
@@ -3985,17 +4059,28 @@ function fuDelete(cid, fid) {
   c.updatedAt = stamp(); save();
   fuBack(cid); toast(t("fu_deleted"));
 }
+const askMsg = c => (ASK_NUM[c.lang] || ASK_NUM.zh).replace("{name}", c.name).replace("{me}", DB.profile.name || "Coway HP");
+/* no phone yet: ask for it politely, then add it to this same customer */
+function askBox(c) {
+  const m = askMsg(c);
+  return '<div class="rgbox"><h4>' + esc(t("un_box_t")) + '</h4><p class="small muted" style="margin-top:0">' + esc(t("un_box_p")) + '</p><div class="script small">' + esc(m) + "</div>" +
+    '<div class="btnrow" style="margin-top:8px">' + (waTo(c) && !c.optout ? '<a class="btn wa" id="asklink" ' + waAttr(waTo(c), m, true) + ' data-a="asknum" data-id="' + esc(c.id) + '">' + esc(t("un_ask")) + "</a>" : "") +
+    '<button type="button" class="btn" data-a="askcopy" data-id="' + esc(c.id) + '">' + esc(t("un_copy")) + "</button></div>" +
+    '<button type="button" class="btn primary block" style="margin-top:8px" data-a="edit" data-id="' + esc(c.id) + '">' + esc(t("un_got")) + "</button></div>";
+}
 function openCustomer(id) {
   const c = findC(id);
   if (!c) return;
   const td = today();
   let b = '<div class="who"><h2>' + esc(c.name) + "</h2>" + langBadge(c) + '<span class="badge">' + esc(t("stage_" + c.stage)) + "</span>" + flags(c) + "</div>";
-  const canCall = validPhone(c.phone) && !c.demo;
-  b += '<div class="qa">' + (canCall
-    ? '<a class="btn" ' + waAttr(c.phone, "", false).replace('data-a="waios"', 'data-a="waios" data-n="' + esc(c.name) + '"') + ">" + ICON.chat + esc(t("d_wa")) + '</a><a class="btn" href="tel:+' + esc(c.phone) + '" data-a="call" data-id="' + esc(c.id) + '">' + ICON.phone + esc(t("d_call")) + "</a>"
+  const canCall = validPhone(c.phone) && !c.demo, canWa = !!waTo(c) && !c.demo;
+  b += '<div class="qa">' + (canWa
+    ? '<a class="btn" ' + waAttr(waTo(c), "", false).replace('data-a="waios"', 'data-a="waios" data-n="' + esc(c.name) + '"') + ">" + ICON.chat + esc(t("d_wa")) + "</a>" + (canCall ? '<a class="btn" href="tel:+' + esc(c.phone) + '" data-a="call" data-id="' + esc(c.id) + '">' + ICON.phone + esc(t("d_call")) + "</a>"
+      : '<span class="btn" aria-disabled="true">' + ICON.phone + esc(t("d_call")) + "</span>")
     : '<span class="btn" aria-disabled="true">' + ICON.chat + esc(t("d_wa")) + '</span><span class="btn" aria-disabled="true">' + ICON.phone + esc(t("d_call")) + "</span>") +
     '<button type="button" class="btn" data-a="edit" data-id="' + esc(c.id) + '">' + ICON.edit + esc(t("edit")) + "</button></div>";
   if (c.stage === "lead") b += '<button type="button" class="btn primary block" style="margin-bottom:14px" data-a="convert" data-id="' + esc(c.id) + '">🎉 ' + esc(t("d_convert")) + "</button>";
+  if (noPhone(c)) b += askBox(c);
   b += sixBox(c, td);
   b += '<div class="sec-h" style="padding:4px 0 8px"><h2>' + esc(t("out_title")) + "</h2>" +
     (c.status && OUT_ICON[c.status.k] ? '<span class="sub">' + esc(t("out_last", { x: t("out_" + c.status.k), d: rel(String(c.status.at).slice(0, 10), td) })) + "</span>" : "") + "</div>" + outChips(c);
@@ -4016,11 +4101,12 @@ function openCustomer(id) {
     b += (c.products || []).slice().sort((x, y) => (x.st === "cancel") - (y.st === "cancel")).map(p => productCard(c, p, td)).join("");
     b += '<div class="btnrow"><button type="button" class="btn" data-a="keyinNew" data-id="' + esc(c.id) + '">🧾 ' + esc(t("ord_new")) + '</button><button type="button" class="btn" data-a="addprod" data-id="' + esc(c.id) + '">' + esc(t("add_prod")) + "</button></div>";
   }
-  const rows = [[t("d_phone"), c.demo ? "—" : showPhone(c.phone)], [t("d_lang"), LANG_NAME[LANGS.includes(c.lang) ? c.lang : "zh"]]];
+  const rows = [[t("d_phone"), c.demo || !c.phone ? "—" : showPhone(c.phone)], [t("d_lang"), LANG_NAME[LANGS.includes(c.lang) ? c.lang : "zh"]]];
   if (c.stage === "lead") {
     rows.push([t("d_lead"), fmtDate(c.leadDate)]);
     if (c.interest) rows.push([t("fl_interest"), catLabel(c.interest)]);
   }
+  if (c.un) rows.splice(1, 0, [t("d_un"), "@" + c.un]);
   if (c.bday) rows.push([t("d_bday"), bdayLabel(c.bday)]);
   if ((c.fest || []).length) rows.push([t("d_fest"), c.fest.map(k => festE(k) + " " + t("fest_" + k)).join(L === "zh" ? "、" : ", ")]);
   if (c.area) rows.push([t("d_area"), c.area]);
@@ -4115,6 +4201,8 @@ function openForm(id, opts) {
   f += '<div class="fs"><h4>' + esc(t("fs_basic")) + "</h4>" +
     field(t("fl_name"), '<input type="text" id="f_name" maxlength="80" value="' + esc(c.name) + '" placeholder="' + esc(t("fl_name_ph")) + '">') +
     field(t("fl_phone"), '<input type="tel" id="f_phone" inputmode="tel" value="' + esc(c.phone ? showPhone(c.phone) : "") + '" placeholder="' + esc(t("fl_phone_ph")) + '">') +
+    field(t("fl_un"), '<input type="text" id="f_un" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" value="' + esc(c.un ? "@" + c.un : "") + '" placeholder="' + esc(t("fl_un_ph")) + '">') +
+    '<p class="small muted" style="margin-top:-4px">' + esc(t("un_hint")) + "</p>" +
     '<div class="two">' + field(t("fl_lang"), '<select id="f_lang">' + LANGS.map(l => optH(l, LANG_NAME[l], c.lang)).join("") + "</select>") +
     field(t("fl_stage"), '<select id="f_stage" data-ch="fstage">' + ["lead", "customer", "closed"].map(s => optH(s, t("stage_" + s), c.stage)).join("") + "</select>") + "</div></div>";
   f += '<div class="fs only-lead"><h4>' + esc(t("stage_lead")) + "</h4>" +
@@ -4184,10 +4272,15 @@ function saveForm(id) {
   const name = val("f_name");
   if (!name) return fail(t("err_name"));
   const phone = normPhone(val("f_phone"));
-  if (!validPhone(phone) && !(c0 && c0.demo)) return fail(t("err_phone"));
-  const dup = validPhone(phone) ? DB.customers.find(x => x.phone === phone && x.id !== id && !x.demo) : null;
-  if (dup) return fail(t("err_dup", { name: dup.name }));
-  const rec = { name: name.slice(0, 80), phone: phone || (c0 ? c0.phone : ""), lang: LANGS.includes(val("f_lang")) ? val("f_lang") : "zh", stage: stage };
+  const un = normUser(val("f_un")), demo = !!(c0 && c0.demo);
+  if (!demo) {
+    if (val("f_phone") && !validPhone(phone)) return fail(t("err_phone"));
+    if (un && !validUser(un)) return fail(t("err_un"));
+    if (!phone && !un) return fail(t("err_contact"));
+  }
+  const dup = findDup(phone, un, id);
+  if (dup) return fail(t(validPhone(phone) && dup.phone === phone ? "err_dup" : "err_dup_un", { name: dup.name }));
+  const rec = { name: name.slice(0, 80), phone: phone || (demo ? c0.phone : ""), un: validUser(un) ? un : undefined, lang: LANGS.includes(val("f_lang")) ? val("f_lang") : "zh", stage: stage };
   if (stage === "lead") {
     rec.leadDate = isDate(val("f_lead")) ? val("f_lead") : today();
     rec.interest = CATS[val("f_interest")] ? val("f_interest") : "";
@@ -4355,11 +4448,11 @@ function ordCxSave(cid, pid) {
 let FPK = "";
 function fpListHtml() {
   const q = String(S.fpq || "").trim().toLowerCase(), qd = q.replace(/\D/g, "").replace(/^0/, "");
-  const list = DB.customers.filter(festOK).filter(c => !q || String(c.name).toLowerCase().indexOf(q) >= 0 || (qd.length >= 3 && String(c.phone || "").indexOf(qd) >= 0))
+  const list = DB.customers.filter(festOK).filter(c => !q || String(c.name).toLowerCase().indexOf(q) >= 0 || (qd.length >= 3 && String(c.phone || "").indexOf(qd) >= 0) || (q.replace(/^@/, "") && String(c.un || "").indexOf(q.replace(/^@/, "")) >= 0))
     .sort((a, b) => String(a.name).localeCompare(String(b.name)));
   if (!list.length) return '<p class="small muted" style="padding:12px">' + esc(t("no_match")) + "</p>";
   return list.map(c => '<label class="vrow"><input type="checkbox" data-ch="fpick" data-id="' + esc(c.id) + '"' + ((c.fest || []).indexOf(FPK) >= 0 ? " checked" : "") +
-    '><span class="main"><span class="nm">' + esc(c.name) + '</span><span class="small muted">' + esc(c.demo ? t("demo") : showPhone(c.phone)) + "</span></span></label>").join("");
+    '><span class="main"><span class="nm">' + esc(c.name) + '</span><span class="small muted">' + esc(c.demo ? t("demo") : showContact(c)) + "</span></span></label>").join("");
 }
 function openFestPick(k) {
   if (FEST_KEYS.indexOf(k) < 0) return;
@@ -4401,6 +4494,8 @@ function parseLine(line, mode) {
   const cut = m => { s = s.replace(m, " "); };
   const pm = s.match(/(?:\+?60[\s-]?|\b0)1\d[\s-]?\d{3,4}[\s-]?\d{4}(?!\d)/);
   if (pm) { r.phone = normPhone(pm[0]); cut(pm[0]); }
+  const um = s.match(/(?:https?:\/\/)?wa\.me\/[A-Za-z0-9._]+|(?:^|\s)@[A-Za-z0-9._]+/i);
+  if (um && validUser(normUser(um[0]))) { r.un = normUser(um[0]); cut(um[0]); }
   const km = s.match(/([35679])\s*\+\s*([02])(?!\d)/);
   if (km && PKG[km[1] + "+" + km[2]]) { r.pkg = km[1] + "+" + km[2]; cut(km[0]); }
   const setD = (y, m, d) => {
@@ -4440,18 +4535,19 @@ function parseLine(line, mode) {
   r.stage = mode === "lead" ? "lead" : mode === "customer" ? "customer" : (r.lead || !hasProd ? "lead" : "customer");
   if (r.plan === "outright") r.pkg = "";
   if (!r.name) r.warn.push("qa_w_name");
-  if (!validPhone(r.phone)) r.warn.push("qa_w_phone");
+  if (!validPhone(r.phone)) r.warn.push(r.un ? "qa_w_noph" : "qa_w_phone");
   if (r.stage === "customer") {
     if (!r.cat) r.warn.push("qa_w_model");
     if (!r.install) r.warn.push("qa_w_inst");
     if (r.plan !== "outright" && !r.pkg) r.warn.push("qa_w_pkg");
   }
-  r.ok = !!r.name && validPhone(r.phone);
+  r.ok = !!r.name && (validPhone(r.phone) || !!r.un);
   return r;
 }
 function qaRowText(r) {
   const b = [];
   if (r.phone) b.push(showPhone(r.phone));
+  if (r.un) b.push("@" + r.un);
   b.push(t("stage_" + r.stage));
   if (r.cat || r.model) b.push(r.model || catLabel(r.cat));
   if (r.install) b.push(r.approx ? t("approx_pre") + fmtMonth(r.install) : fmtDate(r.install));
@@ -4473,7 +4569,7 @@ function qaPreview() {
   if (!QA.length) { box.innerHTML = ""; return; }
   const ok = QA.filter(r => r.ok).length;
   box.innerHTML = '<div class="list qalist">' + QA.map(r => {
-    const ex = r.ok ? DB.customers.find(c => c.phone === r.phone) : null;
+    const ex = r.ok ? findDup(r.phone, r.un, "") : null;
     const w = r.warn.map(k => t(k));
     if (ex) w.push(t(r.stage === "customer" && (r.cat || r.install) ? "qa_w_merge" : "qa_w_exists", { name: ex.name }));
     return '<div class="qarow' + (r.ok ? "" : " bad") + '"><b>' + (r.ok ? "✓ " : "✗ ") + esc(r.name || "?") + "</b> " + langBadge({ lang: r.lang }) +
@@ -4485,17 +4581,21 @@ function applyQuickAdd(rows) {
   rows.filter(r => r.ok).forEach(r => {
     const sv = defaultSvc(r.cat, r.model);
     const prod = r.cat || r.model || r.install || r.pkg ? cleanProduct({ cat: r.cat || "OT", model: r.model || "", plan: r.plan || "rental", pkg: r.pkg || "", install: r.install || "", approx: !!r.approx, svc: sv !== "" ? sv : catDefaultSvc(r.cat || "") }) : null;
-    const ex = DB.customers.find(c => c.phone === r.phone);
+    const ex = findDup(r.phone, r.un, "");
     if (ex) {
+      let add = false;
+      if (noPhone(ex) && validPhone(r.phone) && !findDup(r.phone, "", ex.id)) { ex.phone = r.phone; add = true; }
+      if (!ex.un && r.un && !findDup("", r.un, ex.id)) { ex.un = r.un; add = true; }
+      if (add) { ex.updatedAt = stamp(); m++; }
       if (prod && r.stage === "customer" && !(ex.products || []).some(p => p.cat === prod.cat && p.model === prod.model && p.install === prod.install)) {
         prod.id = nextPid(ex.products);
         ex.products.push(prod);
         ex.stage = "customer"; ex.updatedAt = stamp();
-        m++;
+        if (!add) m++;
       }
       return;
     }
-    const c = migrateCustomer({ id: uid(), name: r.name, phone: r.phone, lang: r.lang, stage: r.stage, leadDate: today(), interest: r.stage === "lead" ? (r.cat || "") : "",
+    const c = migrateCustomer({ id: uid(), name: r.name, phone: r.phone || "", un: r.un, lang: r.lang, stage: r.stage, leadDate: today(), interest: r.stage === "lead" ? (r.cat || "") : "",
       products: r.stage === "customer" && prod ? [Object.assign(prod, { id: "p1" })] : [], consent: false, optout: false, arrears: false, createdAt: stamp() });
     DB.customers.push(c);
     logIt(c.id, c.stage === "lead" ? "new_lead" : "new_cus");
@@ -4862,7 +4962,7 @@ function csvCell(v) {
 }
 function toCsv() {
   const cols = ["name", "phone", "lang", "stage", "category", "model", "plan", "package", "install_date", "install_approx", "service_cycle", "birthday", "area", "consent", "consent_date", "optout", "arrears", "lead_date", "notes",
-    "order_status", "keyin_date", "planned_install", "cancel_date", "cancel_reason", "festivals", "source", "referrer", "order_no", "next_followup", "followup_note", "ic", "address", "email"];
+    "order_status", "keyin_date", "planned_install", "cancel_date", "cancel_reason", "festivals", "source", "referrer", "order_no", "next_followup", "followup_note", "ic", "address", "email", "whatsapp_username"];
   const lines = [cols.join(",")];
   DB.customers.filter(c => !c.demo).forEach(c => {
     const ps = (c.products || []).length ? c.products : [null], fn = fuOpen(c)[0];
@@ -4870,7 +4970,7 @@ function toCsv() {
       p ? p.install : "", p && p.approx ? "yes" : "", p ? p.svc : "", c.bday || "", c.area || "", c.consent ? "yes" : "", c.consentAt || "", c.optout ? "yes" : "",
       c.arrears ? "yes" : "", c.stage === "lead" ? c.leadDate || "" : "", c.notes || "",
       p ? (p.st === "keyin" ? "keyin" : p.st === "cancel" ? "cancelled" : "installed") : "", (p && p.keyinAt) || "", (p && p.planAt) || "", (p && p.cancelAt) || "", (p && p.cancelWhy) || "",
-      (c.fest || []).join(";"), c.src || "", refNameOf(c), (p && p.orderNo) || "", fn ? fn.at : "", fn ? fn.note : "", c.ic || "", c.addr || "", c.email || ""].map(csvCell).join(",")));
+      (c.fest || []).join(";"), c.src || "", refNameOf(c), (p && p.orderNo) || "", fn ? fn.at : "", fn ? fn.note : "", c.ic || "", c.addr || "", c.email || "", c.un || ""].map(csvCell).join(",")));
   });
   return "\ufeff" + lines.join("\r\n");
 }
@@ -4952,6 +5052,7 @@ function sanitizeCustomer(c) {
   o.id = String(o.id);
   o.name = String(o.name || "").slice(0, 80);
   o.phone = normPhone(o.phone);
+  o.un = normUser(o.un); if (!validUser(o.un)) delete o.un;
   o.notes = String(o.notes || "").slice(0, 1000);
   o.area = String(o.area || "").slice(0, 60);
   ["ic", "addr", "email"].forEach(k => { if (o[k] !== undefined) { o[k] = String(o[k] || "").slice(0, k === "addr" ? 300 : 80); if (!o[k]) delete o[k]; } });
@@ -4971,16 +5072,16 @@ function importCsv(txt) {
     notes: col(["notes", "note", "catatan", "备注"]), consent: col(["consent", "promo_consent", "同意"]), cdate: col(["consent_date"]),
     optout: col(["optout", "opt_out", "opt-out"]), arrears: col(["arrears", "tunggakan", "欠款"]), lead: col(["lead_date", "leaddate"]),
     ost: col(["order_status", "订单状态"]), kin: col(["keyin_date", "key-in date"]), pln: col(["planned_install", "预计安装"]), cxd: col(["cancel_date"]), cxr: col(["cancel_reason"]),
-    fest: col(["festivals", "festival", "节日"]), ono: col(["order_no", "order no", "order number", "no pesanan", "订单号"]), fud: col(["next_followup", "followup_date", "跟进日期"]), fun: col(["followup_note", "followup_remark", "跟进备注"]), ic: col(["ic", "nric", "ic no", "ic_no", "身份证"]), addr: col(["address", "installation address", "alamat", "地址", "安装地址"]), email: col(["email", "e-mail", "emel", "电邮"]), src: col(["source", "lead_source", "来源", "sumber"]), ref: col(["referrer", "referred_by", "介绍人"])
+    fest: col(["festivals", "festival", "节日"]), ono: col(["order_no", "order no", "order number", "no pesanan", "订单号"]), fud: col(["next_followup", "followup_date", "跟进日期"]), fun: col(["followup_note", "followup_remark", "跟进备注"]), un: col(["whatsapp_username", "username", "whatsapp username", "用户名"]), ic: col(["ic", "nric", "ic no", "ic_no", "身份证"]), addr: col(["address", "installation address", "alamat", "地址", "安装地址"]), email: col(["email", "e-mail", "emel", "电邮"]), src: col(["source", "lead_source", "来源", "sumber"]), ref: col(["referrer", "referred_by", "介绍人"])
   };
-  if (ix.name < 0 || ix.phone < 0) throw new Error("csv");
-  const byPhone = new Map(DB.customers.map(c => [c.phone, c]));
+  if (ix.name < 0 || (ix.phone < 0 && ix.un < 0)) throw new Error("csv");
+  const byPhone = new Map(DB.customers.filter(c => c.phone).map(c => [c.phone, c])), byUn = new Map(DB.customers.filter(c => c.un).map(c => [c.un, c]));
   const yes = s => /^(y|yes|true|1|是|ya)$/i.test(String(s).trim());
   let n = 0;
   rows.slice(1).forEach(r => {
     const g = k => (ix[k] >= 0 ? String(r[ix[k]] == null ? "" : r[ix[k]]).trim() : "");
-    const name = g("name").replace(/^'/, ""), phone = normPhone(g("phone"));
-    if (!name || !validPhone(phone)) return;
+    const name = g("name").replace(/^'/, ""), p0 = normPhone(g("phone")), phone = validPhone(p0) ? p0 : "", u0 = normUser(g("un")), un = validUser(u0) ? u0 : "";
+    if (!name || (!phone && !un)) return;
     const model = g("model"), cat = catFrom(g("cat"), model), inst = instFrom(g("install")), sv = parseInt(g("svc"), 10), pl = g("plan").toLowerCase();
     const os = g("ost").toLowerCase(), kst = /keyin|key-in|pending|待安装/.test(os) ? "keyin" : /cancel|取消/.test(os) ? "cancel" : "", fs = parseFest(g("fest"));
     const hasProd = !!(cat || model || inst.d || g("pkg") || kst);
@@ -4989,9 +5090,11 @@ function importCsv(txt) {
       st: kst || undefined, keyinAt: toISO(g("kin")), planAt: toISO(g("pln")), cancelAt: toISO(g("cxd")), cancelWhy: g("cxr").toLowerCase(), orderNo: g("ono") }) : null;
     const st = g("stage").toLowerCase();
     const stage = /lead|潜在|prospek/.test(st) ? "lead" : /closed|pause|暂停|henti/.test(st) ? "closed" : "customer";
-    let c = byPhone.get(phone);
+    let c = (phone && byPhone.get(phone)) || (un && byUn.get(un)) || undefined;
     const fud = toISO(g("fud")), addFu = cc => { if (fud && !(cc.fu || []).some(x => x.at === fud)) { cc.fu = (cc.fu || []).concat({ id: "f" + uid().slice(1, 12), at: fud, cat: "", note: g("fun").slice(0, 300), set: today() }); return true; } return false; };
     if (c) {
+      if (phone && !validPhone(c.phone)) { c.phone = phone; byPhone.set(phone, c); c.updatedAt = stamp(); n++; }
+      if (un && !c.un && !byUn.has(un)) { c.un = un; byUn.set(un, c); c.updatedAt = stamp(); }
       if (addFu(c)) { c.updatedAt = stamp(); n++; }
       if (fs.length) { const set = new Set((c.fest || []).concat(fs)); c.fest = FEST_KEYS.filter(k => set.has(k)); }
       const sameNo = !!(prod && prod.orderNo && (c.products || []).some(p => ordKey(p.orderNo) === ordKey(prod.orderNo)));
@@ -5009,7 +5112,7 @@ function importCsv(txt) {
     }
     const lg = g("lang").toLowerCase();
     if (prod && prod.orderNo && findOrderNo(prod.orderNo, null, null)) delete prod.orderNo;
-    c = migrateCustomer({ id: uid(), name: name.slice(0, 80), phone: phone, lang: LANGS.includes(lg) ? lg : /bm|malay|melayu/.test(lg) ? "ms" : /eng/.test(lg) ? "en" : /中|chinese|cn/.test(lg) ? "zh" : guessLang(name),
+    c = migrateCustomer({ id: uid(), name: name.slice(0, 80), phone: phone, un: un || undefined, lang: LANGS.includes(lg) ? lg : /bm|malay|melayu/.test(lg) ? "ms" : /eng/.test(lg) ? "en" : /中|chinese|cn/.test(lg) ? "zh" : guessLang(name),
       stage: stage, products: prod && stage !== "lead" ? [Object.assign(prod, { id: "p1" })] : [], bday: toMD(g("bday")), area: g("area").slice(0, 60), ic: g("ic").slice(0, 20) || undefined, addr: g("addr").slice(0, 300) || undefined, email: g("email").slice(0, 80) || undefined, notes: g("notes").slice(0, 1000),
       consent: yes(g("consent")), optout: yes(g("optout")), arrears: yes(g("arrears")), fest: fs, src: srcFrom(g("src")), createdAt: stamp() });
     if (c.src === "referral" && g("ref")) { const m = DB.customers.find(x => x.name === g("ref")); if (m) c.refBy = m.id; else c.refName = g("ref").slice(0, 60); }
@@ -5019,7 +5122,8 @@ function importCsv(txt) {
     if (c.arrears) c.arrearsSince = today();
     addFu(c);
     DB.customers.push(c);
-    byPhone.set(phone, c);
+    if (phone) byPhone.set(phone, c);
+    if (un) byUn.set(un, c);
     n++;
   });
   return n;
@@ -5162,6 +5266,8 @@ const ACT = {
   copyOrd: (el, e, v) => copyAndToast(v),
   fuNew: (el, e, v, id) => openFu(id),
   syncConnect: () => syncConnect(),
+  asknum: (el, e, v, id) => { const c = findC(id); if (c) prepWa(el, e, c, askMsg(c)); },
+  askcopy: (el, e, v, id) => { const c = findC(id); if (c) copyAndToast(askMsg(c)); },
   waios: (el, e) => { e.preventDefault(); waIosBox(el.dataset.p, el.dataset.m, el.dataset.n || ""); },
   syncGo: () => { syncNow(true); },
   syncOffAsk: () => confirmBox(t("sy_off_q"), t("sy_off"), syncOff, true),
