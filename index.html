@@ -438,7 +438,7 @@ const CONFIG = {
   TEAM_CODE: "WST2026",          // 团队通行码（不分大小写）
   SHARE_URL: "",                 // 留空 = 自动用目前的网址（用于日历提醒）
   GOOGLE_CLIENT_ID: "1071348464051-rn353u94f280mp5cm2c8ao7f1j7d63b0.apps.googleusercontent.com",          // Google Cloud OAuth Client ID；留空 = 不显示自动同步
-  VERSION: "v2.4 同步版 (2026-12-28)",
+  VERSION: "v2.5 同步版 (2026-12-30)",
   KIT_URL: "https://claude.ai/artifact/5d9YfJwChAGxyYo45fRXf5",   // HP Quick Start Kit（密码问 HM；内含价格，不转发给客户）
   CATALOGUE: "Coway Complete Product Catalogue 9th Edition (2026 09/10)",
   RULES_REF: "Sales Strategy memo 04/06/2026",
@@ -2417,6 +2417,7 @@ function usageAt(p, d) { return hasOV(p) ? +p.ov.m + monthsElapsed(p.ov.at, d) :
 function dateAtUsage(p, X) { return hasOV(p) ? addMonths(p.ov.at, X - +p.ov.m) : addMonths(p.install, X - 1); }
 function tradeStateP(c, p, td) {
   if (c.stage !== "customer" || !p || p.st || p.plan !== "rental" || !PKG[p.pkg] || !isDate(p.install)) return null;
+  if (p.install > td && !hasOV(p)) return null; /* not installed yet: no usage month to show */
   const N = PKG[p.pkg], U = usageAt(p, td);
   const w = U <= N - 4 ? "in" : U <= N - 1 ? "early" : U === N ? "fresh" : U <= N + 6 ? "short" : "long";
   return { N: N, U: U, w: w, rel: U - N, p: p };
@@ -2900,7 +2901,7 @@ const sixName = s => (s ? t("six_n")[s - 1] : t("six_pro"));
 const sixChip = s => '<span class="six s' + s + '">' + SIX_ICON[s] + " " + esc(sixName(s)) + "</span>";
 /* aging names on top of the 30 / 60 / 90 day tiers (rules unchanged) */
 function arrLabel(n) { const tr = arrTier(n); return (tr ? t("ag")[tr] + " · " : "") + t("arr_days", { n: n }); }
-const latestInstalled = c => liveP(c).filter(p => isDate(p.install)).sort((a, b) => (a.install < b.install ? 1 : -1))[0] || null;
+const latestInstalled = c => liveP(c).filter(p => isDate(p.install) && p.install <= today()).sort((a, b) => (a.install < b.install ? 1 : -1))[0] || null;
 /* products installed in the last 30 days that still need the customer's "installed OK?" answer */
 const needCheck = (c, td) => (c.stage === "customer" ? liveP(c).filter(p => isDate(p.install) && !p.approx && !p.chk && p.install <= td && daysBetween(p.install, td) <= 30) : []);
 function sixState(c, td, tasks) {
@@ -4140,7 +4141,8 @@ const catOpts = cur => Object.keys(CATS).map(k => optH(k, catLabel(k), cur)).joi
 function yearOpts(cur) {
   const y0 = new Date().getFullYear();
   let h = '<option value="">' + esc(t("fl_y")) + "</option>";
-  for (let y = y0; y >= y0 - 20; y--) h += optH(y, y, cur);
+  /* future sales: install years up to 2030 can be keyed in ahead */
+  for (let y = Math.max(2030, y0, +cur || 0); y >= y0 - 20; y--) h += optH(y, y, cur);
   return h;
 }
 const monthOpts = cur => '<option value="">' + esc(t("month_ph")) + "</option>" + I18N[L].mo.map((m, i) => optH(i + 1, m, cur)).join("");
